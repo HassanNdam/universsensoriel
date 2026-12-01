@@ -348,6 +348,29 @@ a.pastille:hover small {
   transform: scale(1.045);
 }
 
+/* Photo d'essai (app/essais.php) : posée sur la photo du produit, elle apparaît en fondu au survol de la carte. */
+.carte-visuel img.carte-survol {
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .carte:is(:hover, :focus-within) .carte-visuel img.carte-survol {
+    opacity: 1;
+  }
+
+  /* La photo du produit s'efface dessous (une photo d'essai détourée ne la laisse pas voir). */
+  .carte-visuel:has(.carte-survol) img:not(.carte-survol) {
+    transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .carte:is(:hover, :focus-within) .carte-visuel:has(.carte-survol) img:not(.carte-survol) {
+    opacity: 0;
+  }
+}
+
 .visuel-absent {
   align-items: center;
   color: var(--or);

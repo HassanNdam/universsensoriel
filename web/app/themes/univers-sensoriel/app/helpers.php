@@ -269,16 +269,26 @@ function image_produit(\WC_Product $produit, string $taille = 'medium', array $a
     return wp_get_attachment_image($imageId, $taille, false, $attributs);
 }
 
-/** Prix court d'une carte : « À partir de 11,90 € » pour un produit à formats. */
+/**
+ * Prix de départ d'un produit : [montant, vrai si toutes les déclinaisons ont ce prix]. Sans l'échantillon (3 ml),
+ * qui ferait croire à un prix de flacon. Montant '' si le produit n'a pas de prix.
+ */
+function prix_depart(\WC_Product $produit): array
+{
+    if (! $produit->is_type('variable')) {
+        return [$produit->get_price(), true];
+    }
+    $prix = $produit->get_variation_prices(true)['price'] ?? [];
+    $flacons = array_filter($prix, fn ($montant, $id) => ! preg_match('/^[1-5] ?ml$/i', (string) get_post_meta($id, '_us_format', true)), ARRAY_FILTER_USE_BOTH);
+
+    return [$flacons ? min($flacons) : $produit->get_variation_price('min', true), $prix && min($prix) === max($prix)];
+}
+
+/** Prix court d'une carte : « À partir de 11,90 € » pour un produit à formats, le prix seul si toutes les teintes l'ont. */
 function prix_carte(\WC_Product $produit): string
 {
     if ($produit->is_type('variable')) {
-        // « À partir de » : sans l'échantillon (3 ml), qui ferait croire à un prix de flacon.
-        $prix = $produit->get_variation_prices(true)['price'] ?? [];
-        $flacons = array_filter($prix, fn ($montant, $id) => ! preg_match('/^[1-5] ?ml$/i', (string) get_post_meta($id, '_us_format', true)), ARRAY_FILTER_USE_BOTH);
-        $min = $flacons ? min($flacons) : $produit->get_variation_price('min', true);
-        // Toutes les teintes au même prix : le prix seul, sans « À partir de ».
-        $unique = $prix && min($prix) === max($prix);
+        [$min, $unique] = prix_depart($produit);
 
         return $min === '' ? '' : ($unique ? '' : '<span class="prix-des">À partir de</span> ') . wc_price($min);
     }
