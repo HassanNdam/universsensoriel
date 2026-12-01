@@ -24,6 +24,7 @@ const MISES_A_JOUR = [
     'nouveautes-2026-11-b' => __NAMESPACE__ . '\\maj_nouveautes_lot2',
     'essais-maquillage-2026-12' => __NAMESPACE__ . '\\maj_essais_maquillage',
     'seo-nouveautes-2026-12' => __NAMESPACE__ . '\\maj_seo_nouveautes',
+    'lettre-2026-12' => __NAMESPACE__ . '\\maj_lettre',
 ];
 
 /** Imports par tranches depuis l'administration : mise à jour => [fichier dans uploads/import, option du reste, libellé, [singulier, pluriel]]. */
@@ -611,6 +612,35 @@ function maj_essais_maquillage(): bool
     update_option('us_import_essais_reste', $reste, false);
 
     return $reste === 0;
+}
+
+/**
+ * 01/12/2026 : menu « Lettre » (app/lettre.php). La table des contacts se crée d'elle-même ; ici, les inscriptions
+ * déjà reçues par le formulaire newsletter rejoignent les contacts, et l'e-mail de bienvenue ne dit plus
+ * « répondez pour vous désinscrire » (chaque lettre a désormais son lien de désinscription).
+ */
+function maj_lettre(): bool
+{
+    if (lettre_reprendre_forminator() === false) {
+        return false;
+    }
+    $id = (int) (get_option('us_formulaires', [])['newsletter'] ?? 0);
+    $formulaire = $id ? \Forminator_API::get_form($id) : null;
+    if ($formulaire && ! is_wp_error($formulaire)) {
+        $avant = '<p>Pour vous désinscrire, il suffit de répondre à cet e-mail.</p>';
+        $change = false;
+        foreach ($formulaire->notifications as $i => $notification) {
+            if (str_contains((string) ($notification['email-editor'] ?? ''), $avant)) {
+                $formulaire->notifications[$i]['email-editor'] = str_replace($avant, '<p>Un lien de désinscription figure en bas de chaque lettre.</p>', $notification['email-editor']);
+                $change = true;
+            }
+        }
+        if ($change) {
+            $formulaire->save();
+        }
+    }
+
+    return true;
 }
 
 /** Référencement des rayons créés par l'import des nouveautés : titre, description et mot-clé Yoast. */
