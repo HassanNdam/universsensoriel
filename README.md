@@ -6,7 +6,7 @@
 - **Boutique** : WooCommerce, 375 fiches produit, filtres par famille olfactive, paiement Stripe, commande et compte client redessinés sans copier les gabarits de WooCommerce.
 - **Langues et pays** : français et anglais (TranslatePress) ; néerlandais, allemand, espagnol, italien et portugais en traduction automatique ; prix et paiement en EUR, CHF, FCFA ou CDF selon le pays, avec des taux mis à jour chaque jour.
 - **Administration** : textes, coordonnées, accueil et page d'attente modifiables dans WordPress (Secure Custom Fields), pages en blocs Gutenberg.
-- **Le reste** : e-mails à la charte, formulaires Forminator, bandeau de cookies Complianz, référencement Yoast.
+- **Le reste** : e-mails à la charte, formulaires Forminator, lettre d'information envoyée depuis le site, bandeau de cookies Complianz, référencement Yoast.
 - **Reproductible** : `composer seed` remet en place réglages, catalogue, pages, traductions et référencement. Les mises à jour des extensions ne défont rien.
 
 ## Organisation
@@ -113,6 +113,19 @@ endu_bloc()` dans `app/blocs.php`) : Nos boutiques, Coordonnées, Bouton WhatsAp
 - Seuil de livraison offerte : lu dans WooCommerce › Réglages › Expédition (`App\seuil_livraison()`), jamais écrit ailleurs. Dans un texte réglable, `{seuil}` le reprend.
 - Commande reçue et compte client : la table `App\PONTS` (`app/commande.php`) remplace quatre gabarits de WooCommerce (`checkout/thankyou`, `myaccount/orders`, `myaccount/view-order`, `myaccount/my-address`) par des vues du thème (`resources/views/woocommerce/`), via les ponts de `app/ponts/`. Données préparées dans `app/commande.php` et `app/compte.php`, styles dans `commande.css` et `compte.css`. Aucun fichier de WooCommerce n'est copié : une mise à jour de l'extension ne défait rien.
 - Compte client d'essai en local : identifiant `client-test`, mot de passe dans le `.env` (`US_CLIENT_TEST_PASSWORD`).
+
+## Lettre d'information (menu « Lettre »)
+
+Contacts et campagnes gérés dans l'administration, envoi depuis le site par le SMTP du `.env`, sans service extérieur (`app/lettre.php`, écrans dans `app/lettre-admin.php`). Réservé aux droits `manage_woocommerce` (administratrice, gérante).
+
+- **Contacts** : table `{préfixe}lettre_contacts`, créée d'elle-même. Statuts : abonné·e, à vérifier (exclu des envois), désinscrit·e. Groupes libres ; trois de base : Anciens clients Shopify, Inscrits à la lettre, Clients du site. Recherche, filtres, modification, actions groupées, export CSV.
+- **Arrivées** : import (Lettre › Importer : adresses collées ou CSV Shopify / Mailchimp avec prénom, nom et consentement) ; formulaire newsletter de Forminator (crochet `forminator_custom_form_submit_before_set_fields`) ; case « Recevoir la lettre » du bloc Paiement, décochée par défaut (champ additionnel `univers-sensoriel/lettre`) ; ajout à la main.
+- **Import** : doublons ignorés ; une adresse déjà présente garde son statut (une personne désinscrite le reste) ; adresses douteuses « à vérifier » avec la raison (test Shopify, robot, faux compte « prénom.nom1234 », domaine sans messagerie, refus du marketing dans le CSV). La liste source reste hors de Git (`docs/Newsletter/`).
+- **Campagnes** : objet, texte (éditeur classique), grand titre, texte d'aperçu, bouton, tous les abonnés ou certains groupes. `{prenom}` est remplacé par le prénom. Aperçu, essai, puis envoi par paquets de `App\LETTRE_LOT` (30) par minute avec Action Scheduler. Bilan : envoyés, échecs, désinscriptions ; « Dupliquer » pour réutiliser une campagne envoyée. Envoi immédiat ou programmé (date et heure, action `us_lettre_programmee` d'Action Scheduler : part à la première visite du site après l'heure dite).
+- **Événements** (Lettre › Événements, `app/lettre-evenements.php`) : la liste est celle du bandeau (Univers Sensoriel › Bandeau et événements), il n'y en a pas d'autre. Un événement ajouté au bandeau apparaît ici ; « Ajouter un événement » ici l'écrit dans le bandeau. « Préparer l'e-mail » crée une campagne en brouillon déjà rédigée (textes par ambiance dans `App\LETTRE_TEXTES_EVENEMENTS`, objet, bouton et lien repris de l'événement, envoi proposé le premier jour à 9 h). La campagne reste liée à son événement par l'ambiance et le premier jour, à 45 jours près (dates retouchées dans le bandeau).
+- **Visuel d'ambiance** : bande illustrée sous le logo (champ « Visuel d'en-tête » de chaque campagne), mêmes couleurs, illustrations et particules que le bandeau. PNG `resources/images/mail/evenement-<ambiance>.png` photographiés par Chrome sans fenêtre : `php vendor/wp-cli/wp-cli/php/boot-fs.php eval-file scripts/lettre-visuels.php`, puis `npm run build`. À relancer après un changement d'ambiance du bandeau.
+- **Désinscription** : lien personnel en bas de chaque e-mail (`/?lettre=desinscription&j=…`, page `resources/views/lettre.blade.php`, ouverte même quand la page d'attente est active) et en-têtes `List-Unsubscribe` + `List-Unsubscribe-Post` (désinscription en un clic dans Gmail, Yahoo, Outlook).
+- **En ligne** : la mise à jour `lettre-2026-12` (`app/mises-a-jour.php`) reprend les inscriptions déjà reçues par Forminator et corrige l'e-mail de bienvenue. Pas de mesure d'ouverture (pixel) : la CNIL demande un consentement pour ce suivi.
 
 ## Langues et pays
 
