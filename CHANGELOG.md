@@ -2,6 +2,18 @@
 
 Les versions suivent `MAJEUR.MINEUR.CORRECTIF`. Le site est en ligne depuis la 1.0.0 : `main` est ce qui tourne sur https://universsensoriel.com.
 
+## 1.5.0 – 1er décembre 2026
+
+Lettre d'information envoyée depuis le site. Fichiers à envoyer : `mise-en-ligne/mise-a-jour-2026-12-01-lettre/` (avec sa notice) ; table des contacts, reprise des inscriptions Forminator et nouveau texte de l'e-mail de bienvenue par la mise à jour `lettre-2026-12`. En ligne le 1er décembre 2026.
+
+- Menu « Lettre » : contacts (abonné·e, à vérifier, désinscrit·e), groupes, recherche, modification, actions groupées, export CSV (`app/lettre.php`, `app/lettre-admin.php`).
+- Import d'une liste ou d'un CSV Shopify / Mailchimp : doublons ignorés, adresses douteuses « à vérifier » (tests Shopify, robots, faux comptes, domaine sans messagerie), personne désinscrite jamais réabonnée par un import. Anciens clients Shopify de la promotrice importés depuis l'administration (31 adresses, dont 13 à vérifier).
+- Arrivées automatiques : formulaire newsletter (Forminator) et case « Recevoir la lettre » du paiement, décochée par défaut.
+- Campagnes : objet, texte, grand titre, texte d'aperçu, bouton, `{prenom}`, tous les abonnés ou certains groupes ; aperçu, essai, envoi immédiat ou programmé, par paquets de 30 par minute ; bilan (envoyés, échecs, désinscriptions) ; duplication.
+- Désinscription en un clic : lien personnel dans chaque e-mail, en-têtes `List-Unsubscribe`, page ouverte même avec la page d'attente.
+- Lettre › Événements : la liste des événements du bandeau, synchronisée dans les deux sens ; « Préparer l'e-mail » crée une campagne déjà rédigée, avec la bande illustrée de son ambiance sous le logo (`app/lettre-evenements.php`, visuels `scripts/lettre-visuels.php`).
+- La liste des clients (`docs/Newsletter/`) n'est plus suivie par Git (données personnelles).
+
 ## 1.4.0 – 1er décembre 2026
 
 Photos d'essai du maquillage (retour de la promotrice, 1er décembre 2026). Fichiers à envoyer : `mise-en-ligne/mise-a-jour-2026-12-01-essais/` (avec sa notice) ; import depuis l'administration (mise à jour `essais-maquillage-2026-12`).
