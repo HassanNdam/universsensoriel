@@ -44,3 +44,6 @@ web/app/languages/
 
 # Documentation du fabricant : PDF retéléchargés par scripts/catalogue/documentation.py (146 Mo)
 /docs/04-documentation/pdf/
+
+# Listes de contacts de la promotrice (données personnelles) : importées depuis l'admin, jamais dans Git
+/docs/Newsletter/
