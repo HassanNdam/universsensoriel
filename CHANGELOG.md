@@ -2,7 +2,7 @@
 
 Les versions suivent `MAJEUR.MINEUR.CORRECTIF`. Le site est en ligne depuis la 1.0.0 : `main` est ce qui tourne sur https://universsensoriel.com.
 
-## À venir
+## 1.4.0 – 1er décembre 2026
 
 Photos d'essai du maquillage (retour de la promotrice, 1er décembre 2026). Fichiers à envoyer : `mise-en-ligne/mise-a-jour-2026-12-01-essais/` (avec sa notice) ; import depuis l'administration (mise à jour `essais-maquillage-2026-12`).
 
