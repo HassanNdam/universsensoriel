@@ -73,9 +73,11 @@ function description_fiche(\WC_Product $produit): string
     // Accroche trop courte (un simple titre) : on prend la description, qui commence souvent par ce même titre.
     $source = mb_strlen($accroche) >= 90 ? $accroche : (str_starts_with($description, $accroche) ? $description : trim("$accroche. $description"));
     $texte = raccourcir($source, 128);
+    // Prix : « Dès 20,90 € » (formats, sans l'échantillon de 3 ml), le prix seul si toutes les déclinaisons l'ont.
     $suite = '';
-    if ($produit->is_type('variable') && ($min = $produit->get_variation_price('min', true)) !== '') {
-        $suite = ' Dès ' . html_entity_decode(wp_strip_all_tags(wc_price($min)), ENT_QUOTES, 'UTF-8') . '.';
+    [$min, $unique] = prix_depart($produit);
+    if ($produit->is_type('variable') && $min !== '') {
+        $suite = ' ' . ($unique ? '' : 'Dès ') . html_entity_decode(wp_strip_all_tags(wc_price($min)), ENT_QUOTES, 'UTF-8') . '.';
     }
 
     return trim($texte . $suite);

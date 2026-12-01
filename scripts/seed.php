@@ -321,6 +321,12 @@ if ($lot2 && function_exists('App\\importer_produits')) {
     App\importer_produits($lot2, $root . '/docs/02-images-produits');
     us_log(count($lot2['produits']) . ' nouveautés du deuxième lot en place');
 }
+// Photos d'essai du maquillage (scripts/catalogue/essais.py) : survol des cartes et galerie des fiches.
+$essais = json_decode((string) file_get_contents(__DIR__ . '/catalogue/essais/essais.json'), true);
+if ($essais && function_exists('App\\importer_essais')) {
+    App\importer_essais($essais, $root . '/docs/02-images-produits');
+    us_log(count($essais) . ' fiches avec photos d\'essai');
+}
 
 /*
 |--------------------------------------------------------------------------
