@@ -22,6 +22,7 @@ const MISES_A_JOUR = [
     'nouveautes-2026-11' => __NAMESPACE__ . '\\maj_nouveautes',
     'documentation-2026-11' => __NAMESPACE__ . '\\maj_documentation',
     'nouveautes-2026-11-b' => __NAMESPACE__ . '\\maj_nouveautes_lot2',
+    'essais-maquillage-2026-12' => __NAMESPACE__ . '\\maj_essais_maquillage',
 ];
 
 /** Imports par tranches depuis l'administration : mise à jour => [fichier dans uploads/import, option du reste, libellé, [singulier, pluriel]]. */
@@ -29,6 +30,7 @@ const IMPORTS_ADMIN = [
     'nouveautes-2026-11' => ['nouveautes-2026-11/produits.json', 'us_import_reste', 'Import des nouveautés', ['fiche restante', 'fiches restantes']],
     'documentation-2026-11' => ['documentation-2026-11/documents.json', 'us_import_documents_reste', 'Import de la documentation', ['document restant', 'documents restants']],
     'nouveautes-2026-11-b' => ['nouveautes-2026-11-b/produits.json', 'us_import_reste_b', 'Import des nouveautés (maquillage des lèvres)', ['fiche restante', 'fiches restantes']],
+    'essais-maquillage-2026-12' => ['essais-maquillage-2026-12/essais.json', 'us_import_essais_reste', 'Import des photos d\'essai du maquillage', ['fiche restante', 'fiches restantes']],
 ];
 
 add_action('init', function (): void {
@@ -587,6 +589,27 @@ function maj_nouveautes(): bool
 function maj_nouveautes_lot2(): bool
 {
     return maj_import_produits('nouveautes-2026-11-b', 'us_import_reste_b');
+}
+
+/**
+ * 01/12/2026 : photos d'essai du maquillage (produit porté ou appliqué), au survol des cartes et dans la galerie
+ * des fiches, 17 produits. Dossier uploads/import/essais-maquillage-2026-12/ (scripts/catalogue/essais.py).
+ * Depuis l'administration, par tranches de 20 secondes.
+ */
+function maj_essais_maquillage(): bool
+{
+    $dossier = wp_upload_dir()['basedir'] . '/import/essais-maquillage-2026-12';
+    if (! is_file("$dossier/essais.json") || ! function_exists('wc_get_product')) {
+        return false;
+    }
+    $ligneDeCommande = defined('WP_CLI') && WP_CLI;
+    if (! $ligneDeCommande && (! is_admin() || wp_doing_ajax() || ! current_user_can('manage_options'))) {
+        return false;
+    }
+    $reste = importer_essais((array) json_decode((string) file_get_contents("$dossier/essais.json"), true), $dossier, $ligneDeCommande ? 0 : 20);
+    update_option('us_import_essais_reste', $reste, false);
+
+    return $reste === 0;
 }
 
 /** Import d'un lot de fiches (uploads/import/<lot>/produits.json), par tranches de 20 s depuis l'administration. */

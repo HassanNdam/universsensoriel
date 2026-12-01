@@ -2,6 +2,16 @@
 
 Les versions suivent `MAJEUR.MINEUR.CORRECTIF`. Le site est en ligne depuis la 1.0.0 : `main` est ce qui tourne sur https://universsensoriel.com.
 
+## À venir
+
+Photos d'essai du maquillage (retour de la promotrice, 1er décembre 2026). Fichiers à envoyer : `mise-en-ligne/mise-a-jour-2026-12-01-essais/` (avec sa notice) ; import depuis l'administration (mise à jour `essais-maquillage-2026-12`).
+
+- Au survol d'une carte, la photo du produit laisse place à une photo d'essai en fondu : le produit porté (lèvres, visage, yeux) ou appliqué (bras, texture). Ces photos s'ajoutent aussi à la galerie de la fiche.
+- 17 produits sur 21 du rayon Maquillage, photos officielles du fabricant : MyLip Secret, Juicy Oil, Extra-LipStay, Extra-EyeStay, Solar Defence, Blush & Kiss, Sculpt & Lift, Light & Go, Supreme Lip Treatment, les 5 mascaras, Lipstick Glossy, Lipstick Matte, Rouge à lèvres liquide mat. Rien pour Lollilip (avant/après seulement), Gloss repulpant, Spicy Gloss et Lip Balm.
+- Champ « Photo au survol » sur chaque fiche produit (colonne de droite de l'administration), pour tout produit.
+- Exception à la règle de l'audit « pas de personnes », pour le maquillage seulement ; les avant/après restent écartés.
+- Préparation : `scripts/catalogue/essais.py` ; thème : `app/essais.php`.
+
 ## 1.3.3 – 27 novembre 2026
 
 Fichiers à envoyer : `mise-en-ligne/mise-a-jour-2026-11-27-presentation/` (`style.css` et `screenshot.png` du thème).
