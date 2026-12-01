@@ -23,6 +23,7 @@ const MISES_A_JOUR = [
     'documentation-2026-11' => __NAMESPACE__ . '\\maj_documentation',
     'nouveautes-2026-11-b' => __NAMESPACE__ . '\\maj_nouveautes_lot2',
     'essais-maquillage-2026-12' => __NAMESPACE__ . '\\maj_essais_maquillage',
+    'seo-nouveautes-2026-12' => __NAMESPACE__ . '\\maj_seo_nouveautes',
 ];
 
 /** Imports par tranches depuis l'administration : mise à jour => [fichier dans uploads/import, option du reste, libellé, [singulier, pluriel]]. */
@@ -610,6 +611,83 @@ function maj_essais_maquillage(): bool
     update_option('us_import_essais_reste', $reste, false);
 
     return $reste === 0;
+}
+
+/** Référencement des rayons créés par l'import des nouveautés : titre, description et mot-clé Yoast. */
+const SEO_RAYONS_2026_12 = [
+    'maquillage' => [
+        'titre' => 'Maquillage : lèvres, yeux et teint | Univers Sensoriel',
+        'description' => 'Rouges et encres à lèvres, glosses, crayons, mascaras, sticks et fonds de teint, en plusieurs teintes. Livraison offerte dès 79 € d\'achat en France.',
+        'motcle' => 'maquillage',
+        'en' => ['Make-up: lips, eyes and complexion | Univers Sensoriel', 'Lipsticks and lip inks, glosses, pencils, mascaras, sticks and foundations, in several shades. Free delivery from €79 in France.'],
+    ],
+    'bougies-parfumees' => [
+        'titre' => 'Bougies parfumées en cire végétale | Univers Sensoriel',
+        'description' => 'Bougies parfumées en cire végétale, en 190 et 400 g : jusqu\'à 90 heures de parfum dans la pièce. Livraison offerte dès 79 € d\'achat en France.',
+        'motcle' => 'bougie parfumée',
+        'en' => ['Plant-wax scented candles | Univers Sensoriel', 'Plant-wax scented candles, in 190 and 400 g: up to 90 hours of fragrance in the room. Free delivery from €79 in France.'],
+    ],
+    'nouveautes' => [
+        'titre' => 'Nouveautés : parfums, maquillage, soins | Univers Sensoriel',
+        'description' => 'Les derniers arrivés : extraits de parfum, maquillage, soins du visage, bougies et parfums d\'ambiance. Livraison offerte dès 79 € d\'achat en France.',
+        'motcle' => 'nouveautés',
+        'en' => ['New in: fragrances, make-up, skincare | Univers Sensoriel', 'Just arrived: extraits de parfum, make-up, skincare, candles and home fragrances. Free delivery from €79 in France.'],
+    ],
+];
+
+/**
+ * 01/12/2026 : référencement des nouveautés, comme le reste du catalogue.
+ * - Rayons Maquillage, Bougies parfumées, Nouveautés : titre, description et mot-clé dans Yoast (s'ils sont vides).
+ * - Fiches de la catégorie Nouveautés sans description Yoast : titre, description (texte de la fiche et prix) et
+ *   mot-clé écrits dans Yoast, modifiables ensuite dans la fiche comme les autres.
+ * Yoast garde une copie (les « indexables ») : elle est refaite pour chaque élément touché.
+ */
+function maj_seo_nouveautes(): bool
+{
+    if (! class_exists('WPSEO_Taxonomy_Meta') || ! function_exists('YoastSEO') || ! function_exists('wc_get_products')) {
+        return false;
+    }
+    $construire = YoastSEO()->classes->get(\Yoast\WP\SEO\Builders\Indexable_Builder::class);
+    $depot = YoastSEO()->classes->get(\Yoast\WP\SEO\Repositories\Indexable_Repository::class);
+    $traductions = [];
+    foreach (SEO_RAYONS_2026_12 as $slug => $reglage) {
+        $terme = get_term_by('slug', $slug, 'product_cat');
+        if (! $terme) {
+            continue;
+        }
+        $actuel = (array) \WPSEO_Taxonomy_Meta::get_term_meta($terme, 'product_cat');
+        if (($actuel['wpseo_desc'] ?? '') === '' && ($actuel['wpseo_title'] ?? '') === '') {
+            \WPSEO_Taxonomy_Meta::set_values($terme->term_id, 'product_cat', [
+                'wpseo_title' => $reglage['titre'], 'wpseo_desc' => $reglage['description'], 'wpseo_focuskw' => $reglage['motcle'],
+            ]);
+            $construire->build_for_id_and_type($terme->term_id, 'term', $depot->find_by_id_and_type($terme->term_id, 'term', false));
+        }
+        // Titre : TranslatePress le traduit sans « | Univers Sensoriel » (le séparateur de Yoast le coupe en deux).
+        $sansMarque = fn (string $titre) => preg_replace('/ \| Univers Sensoriel$/', '', $titre);
+        $traductions[$sansMarque($reglage['titre'])] = $sansMarque($reglage['en'][0]);
+        $traductions[$reglage['description']] = $reglage['en'][1];
+    }
+    maj_traductions($traductions);
+
+    foreach (wc_get_products(['category' => ['nouveautes'], 'status' => ['publish', 'draft'], 'limit' => -1]) as $produit) {
+        $id = $produit->get_id();
+        if (get_post_meta($id, '_yoast_wpseo_metadesc', true) !== '') {
+            continue;
+        }
+        foreach ([
+            '_yoast_wpseo_title' => titre_fiche($produit),
+            '_yoast_wpseo_metadesc' => description_fiche($produit),
+            '_yoast_wpseo_focuskw' => mb_strtolower($produit->get_name()),
+        ] as $meta => $valeur) {
+            if ($valeur !== '' && get_post_meta($id, $meta, true) === '') {
+                update_post_meta($id, $meta, $valeur);
+                update_post_meta($id, '_us_seo_auto' . $meta, $valeur);
+            }
+        }
+        $construire->build_for_id_and_type($id, 'post', $depot->find_by_id_and_type($id, 'post', false));
+    }
+
+    return true;
 }
 
 /** Import d'un lot de fiches (uploads/import/<lot>/produits.json), par tranches de 20 s depuis l'administration. */

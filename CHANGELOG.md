@@ -11,6 +11,8 @@ Photos d'essai du maquillage (retour de la promotrice, 1er décembre 2026). Fich
 - Champ « Photo au survol » sur chaque fiche produit (colonne de droite de l'administration), pour tout produit.
 - Exception à la règle de l'audit « pas de personnes », pour le maquillage seulement ; les avant/après restent écartés.
 - Préparation : `scripts/catalogue/essais.py` ; thème : `app/essais.php`.
+- Référencement des nouveautés (mise à jour `seo-nouveautes-2026-12`) : titre, description et mot-clé Yoast pour les rayons Maquillage, Bougies parfumées et Nouveautés (en français et en anglais), et pour les fiches de la catégorie Nouveautés qui n'en avaient pas.
+- Description Google des fiches : « Dès 20,90 € » sans l'échantillon de 3 ml (« Dès 2,30 € » avant), le prix seul quand toutes les teintes l'ont.
 
 ## 1.3.3 – 27 novembre 2026
 
