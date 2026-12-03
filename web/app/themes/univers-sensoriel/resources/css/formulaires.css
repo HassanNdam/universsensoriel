@@ -254,13 +254,14 @@
   font-weight: 400;
 }
 
-.contact-direct a:not(.lien-or) {
+/* Liens en texte de la colonne (les pictos ronds des réseaux gardent leur forme, partials/reseaux). */
+.contact-direct a:not(.lien-or, .reseaux a) {
   color: var(--or-clair);
   transition: color var(--transition);
   width: fit-content;
 }
 
-.contact-direct a:not(.lien-or):hover {
+.contact-direct a:not(.lien-or, .reseaux a):hover {
   color: var(--ivoire);
 }
 
