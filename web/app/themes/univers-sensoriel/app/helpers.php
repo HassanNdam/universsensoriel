@@ -55,6 +55,19 @@ function icone(string $nom, int $taille = 24, string $classe = ''): string
         'instagram' => '<rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.600"/><circle cx="16.700" cy="7.300" r=".6"/>',
         'facebook' => '<path d="M14 21v-7.500h2.600l.4-3H14V8.700c0-.9.300-1.500 1.600-1.500H17V4.500c-.300 0-1.200-.1-2.200-.1-2.200 0-3.700 1.300-3.700 3.800v2.300H8.500v3h2.600V21"/>',
         'tiktok' => '<path d="M13.800 3.500v11.700a3.900 3.900 0 1 1-3.900-3.900"/><path d="M13.800 3.500c.4 2.800 2.200 4.600 5 4.900"/>',
+        // Réseaux sociaux (RESEAUX, app/reglages.php) : formes simplifiées, au même trait.
+        'youtube' => '<rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path d="m10 9.200 4.800 2.800-4.800 2.800Z"/>',
+        'pinterest' => '<circle cx="12" cy="12" r="8.500"/><path d="M12.600 7.200c-2.700 0-4.300 1.900-4.300 3.900 0 1 .5 1.900 1.200 2.200M10.700 20.300l1.600-6.600M11.900 14.800c.4.300.9.400 1.400.4 2.100 0 3.500-1.800 3.500-4 0-2.300-1.800-4-4.200-4"/>',
+        'snapchat' => '<path d="M12 3.500c-2.800 0-4.600 2-4.600 4.700v2.300l-1.500.5c-.5.200-.5.800 0 1l1.300.5c-.6 1.700-1.800 3-3.400 3.600.3.700 1.300 1 2.400 1.100l.4 1.300c1.200-.2 2 0 2.900.6.800.5 1.500.9 2.500.9s1.700-.4 2.500-.9c.9-.6 1.700-.8 2.900-.6l.4-1.300c1.100-.1 2.100-.4 2.400-1.100-1.600-.6-2.800-1.900-3.400-3.600l1.300-.5c.5-.2.5-.8 0-1l-1.500-.5V8.200c0-2.700-1.800-4.700-4.600-4.700Z"/>',
+        'telegram' => '<path d="M20.500 4.500 3.500 11.100l5.200 1.900 1.900 5.900 3-3.600 4.400 3.200Z"/><path d="m8.700 13 8.800-6.300"/>',
+        'x' => '<path d="M4 4h4.300l11.700 16h-4.300Z"/><path d="m19.300 4-6.200 7M10.900 13l-6.200 7"/>',
+        'threads' => '<path d="M16.300 10.600c-.6-2.300-2.200-3.400-4.300-3.400-2.500 0-4.400 1.900-4.400 4.800 0 3 1.900 4.900 4.500 4.900 2.200 0 3.800-1.300 3.800-3 0-1.600-1.300-2.500-3.200-2.500-1.500 0-2.500.8-2.500 1.800s.9 1.700 1.900 1.700c2.200 0 3.300-1.900 3.300-4.700"/><path d="M19.400 8.400C18.300 5.300 15.600 3.500 12 3.500 7.200 3.500 3.500 6.700 3.500 12s3.700 8.500 8.500 8.500c2.900 0 5.300-1.200 6.700-3.300"/>',
+        'linkedin' => '<rect x="3.500" y="3.500" width="17" height="17" rx="2.500"/><path d="M8 10.500V16M8 7.700v.1M11.500 16v-5.500M11.500 13c0-1.600 1-2.600 2.300-2.600s2.200.9 2.200 2.600V16"/>',
+        'bluesky' => '<path d="M12 11c-1.600-3.100-5.400-6.500-7-6.500-1.200 0-1.500 1-1.500 1.800 0 .8.4 4.400.7 5.200.9 2.700 3.600 3 5.300 2.700-3 .5-4.400 2.200-2.600 4 2.300 2.300 4 .5 5.100-2.500 1.100 3 2.800 4.800 5.100 2.500 1.800-1.800.4-3.500-2.600-4 1.700.3 4.400 0 5.300-2.700.3-.8.7-4.400.7-5.200 0-.8-.3-1.800-1.500-1.800-1.600 0-5.400 3.400-7 6.500Z"/>',
+        'twitch' => '<path d="M5 3.500h15.500V14l-4 4H13l-3 3v-3H6V7Z"/><path d="M11 8v4M15.500 8v4"/>',
+        'spotify' => '<circle cx="12" cy="12" r="8.500"/><path d="M7.300 9.600c3-.9 6.600-.6 9.300 1M7.900 12.700c2.500-.7 5.300-.4 7.400.8M8.500 15.600c2-.5 3.900-.3 5.600.6"/>',
+        'google' => '<path d="M19.600 12.200c0-.6-.1-1.200-.2-1.700H12v3.300h4.300c-.4 1.900-2 3.400-4.300 3.400a5.200 5.200 0 1 1 3.300-9.200"/>',
+        'lien' => '<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>',
         'coche' => '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
         'globe' => '<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.400 2.500 3.600 5.300 3.600 8.500s-1.200 6-3.600 8.500c-2.400-2.500-3.600-5.300-3.600-8.500S9.600 6 12 3.500Z"/>',
     ];
@@ -104,17 +117,23 @@ function coordonnees(): array
 }
 
 /**
- * Comptes sur les réseaux (Univers Sensoriel › Coordonnées › Réseaux sociaux) : [[nom, adresse, picto], …],
- * seulement ceux qui sont remplis, dans l'ordre TikTok, Instagram, Facebook.
+ * Comptes sur les réseaux (Univers Sensoriel › Coordonnées › Réseaux sociaux, une ligne par compte) :
+ * [[nom, adresse, picto], …] dans l'ordre de la liste, sans les lignes sans adresse valable.
+ * Nom : celui saisi, sinon celui du réseau sans précision (« WhatsApp », « Google »), sinon le site du lien.
  */
 function reseaux(): array
 {
     $reseaux = [];
-    foreach (['tiktok' => 'TikTok', 'instagram' => 'Instagram', 'facebook' => 'Facebook'] as $cle => $nom) {
-        $url = esc_url_raw(texte('reseau_' . $cle));
-        if ($url && str_starts_with($url, 'http')) {
-            $reseaux[] = [$nom, $url, $cle];
+    foreach (lignes('reseaux', ['adresse']) as $ligne) {
+        $url = esc_url_raw(trim((string) $ligne['adresse']));
+        $cle = isset(RESEAUX[$ligne['reseau'] ?? '']) ? $ligne['reseau'] : 'lien';
+        if (! $url || ! str_starts_with($url, 'http')) {
+            continue;
         }
+        $nom = trim((string) ($ligne['nom'] ?? '')) ?: ($cle === 'lien'
+            ? preg_replace('/^www\./', '', (string) wp_parse_url($url, PHP_URL_HOST))
+            : trim(preg_replace('/\s*\(.*\)$/', '', RESEAUX[$cle])));
+        $reseaux[] = [$nom, $url, $cle];
     }
 
     return $reseaux;

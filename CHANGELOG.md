@@ -2,6 +2,13 @@
 
 Les versions suivent `MAJEUR.MINEUR.CORRECTIF`. Le site est en ligne depuis la 1.0.0 : `main` est ce qui tourne sur https://universsensoriel.com.
 
+## 1.7.0 – 3 décembre 2026
+
+Réseaux sociaux en liste. Fichiers à envoyer : `mise-en-ligne/mise-a-jour-2026-12-03-reseaux-liste/` ; les liens déjà saisis sont repris par la mise à jour `reseaux-liste-2026-12`.
+
+- Coordonnées › Réseaux sociaux : une ligne par compte, le réseau choisi dans une liste de 16 (TikTok, Instagram, Facebook, YouTube, Pinterest, Snapchat, WhatsApp, Telegram, X, Threads, LinkedIn, Bluesky, Twitch, Spotify, Google, autre lien), son picto suit ; ordre par glisser-déposer, nom affiché facultatif.
+- Un réseau de plus : une ligne dans `App\RESEAUX` (`app/reglages.php`) et son picto dans `icone()`.
+
 ## 1.6.0 – 3 décembre 2026
 
 Réseaux sociaux (3 décembre 2026). Fichiers à envoyer : `mise-en-ligne/mise-a-jour-2026-12-03-reseaux/`. Rien à faire dans l'administration : le lien TikTok est la valeur d'origine du réglage.
