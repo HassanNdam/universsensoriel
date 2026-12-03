@@ -32,8 +32,9 @@
       </div>
       <div class="ouverture-scene" aria-hidden="true">
         <div class="ouverture-arche">@include('partials.diapos', ['images' => App\diapos(), 'tailles' => '(min-width: 980px) 38rem, 92vw'])</div>
-        <div class="ouverture-flacon ouverture-flacon-1">{!! App\media(App\reglage('ouverture_flacon_1'), '', ['loading' => 'eager']) !!}</div>
-        <div class="ouverture-flacon ouverture-flacon-2">{!! App\media(App\reglage('ouverture_flacon_2'), '', ['loading' => 'eager']) !!}</div>
+        {{-- Tailles réelles (62 % et 46 % de l'arche) : le téléphone charge la version de 600 px, pas l'originale de 1200. --}}
+        <div class="ouverture-flacon ouverture-flacon-1">{!! App\media(App\reglage('ouverture_flacon_1'), '', ['loading' => 'eager', 'sizes' => '(min-width: 980px) 24rem, 58vw']) !!}</div>
+        <div class="ouverture-flacon ouverture-flacon-2">{!! App\media(App\reglage('ouverture_flacon_2'), '', ['loading' => 'eager', 'sizes' => '(min-width: 980px) 18rem, 43vw']) !!}</div>
         <span class="ouverture-etoile">{!! App\icone('etoile', 34) !!}</span>
       </div>
     </div>
