@@ -27,7 +27,32 @@ const MISES_A_JOUR = [
     'lettre-2026-12' => __NAMESPACE__ . '\\maj_lettre',
     'reseaux-liste-2026-12' => __NAMESPACE__ . '\\maj_reseaux_liste',
     'outils-services-2026-12' => __NAMESPACE__ . '\\maj_outils_services',
+    'nom-public-2026-12' => __NAMESPACE__ . '\\maj_nom_public',
 ];
+
+/**
+ * 03/12/2026 : l'identifiant de connexion ne doit apparaître nulle part (articles, flux RSS, données Yoast, adresse
+ * de la page auteur). Les comptes de l'équipe dont le nom affiché est encore l'identifiant prennent le nom du site.
+ * L'identifiant de connexion et le mot de passe ne changent pas.
+ */
+function maj_nom_public(): void
+{
+    $nom = get_bloginfo('name') ?: 'Univers Sensoriel';
+    foreach (get_users(['role__in' => ['administrator', 'shop_manager', 'editor', 'author']]) as $compte) {
+        if ($compte->display_name !== $compte->user_login && $compte->user_nicename !== sanitize_title($compte->user_login)) {
+            continue;
+        }
+        $slug = sanitize_title($nom);
+        $pris = get_user_by('slug', $slug);
+        $surnom = (string) get_user_meta($compte->ID, 'nickname', true);
+        wp_update_user([
+            'ID' => $compte->ID,
+            'display_name' => $compte->display_name === $compte->user_login ? $nom : $compte->display_name,
+            'nickname' => $surnom === $compte->user_login || $surnom === '' ? $nom : $surnom,
+            'user_nicename' => $pris && $pris->ID !== $compte->ID ? $slug . '-' . $compte->ID : $slug,
+        ]);
+    }
+}
 
 /**
  * 03/12/2026 : Google Analytics, la vérification Google / Bing et l'anti-robots se règlent dans Univers Sensoriel ›

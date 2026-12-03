@@ -50,7 +50,7 @@ Application::configure()
 |
 */
 
-collect(['reglages', 'outils', 'bandeau', 'coordonnees', 'blocs', 'helpers', 'setup', 'filters', 'woocommerce', 'commande', 'compte', 'mails', 'langues', 'devises', 'avis', 'avis-gestion', 'seo', 'maintenance', 'mises-a-jour', 'inspirations', 'import-produits', 'palette', 'offres', 'documents', 'essais', 'lettre', 'lettre-admin', 'lettre-evenements', 'performances'])
+collect(['reglages', 'outils', 'bandeau', 'coordonnees', 'blocs', 'helpers', 'setup', 'filters', 'woocommerce', 'commande', 'compte', 'mails', 'langues', 'devises', 'avis', 'avis-gestion', 'seo', 'maintenance', 'mises-a-jour', 'inspirations', 'import-produits', 'palette', 'offres', 'documents', 'essais', 'lettre', 'lettre-admin', 'lettre-evenements', 'performances', 'securite'])
     ->each(function ($file) {
         if (! locate_template($file = "app/{$file}.php", true, true)) {
             wp_die(

@@ -15,7 +15,8 @@
 | --- | --- |
 | `config/`, `.env` | Configuration WordPress (Bedrock) |
 | `web/app/themes/univers-sensoriel/` | Thème Sage |
-| `web/app/mu-plugins/` | Extensions obligatoires (dont `smtp.php` : e-mails via le SMTP du `.env`) |
+| `web/app/mu-plugins/` | Extensions obligatoires (dont `smtp.php` : e-mails via le SMTP du `.env` ; `cache-pages.php` : cache de pages) |
+| `web/app/advanced-cache.php` | Cache de pages servi avant WordPress, une copie par adresse et par pays (`US_CACHE=false` dans le `.env` pour le couper) |
 
 ## Installation locale (Laragon)
 

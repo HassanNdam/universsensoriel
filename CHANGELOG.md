@@ -2,6 +2,15 @@
 
 Les versions suivent `MAJEUR.MINEUR.CORRECTIF`. Le site est en ligne depuis la 1.0.0 : `main` est ce qui tourne sur https://universsensoriel.com.
 
+## 1.10.0 – 3 décembre 2026
+
+Cache de pages et sécurité. Fichiers à envoyer : `mise-en-ligne/mise-a-jour-2026-12-03-securite-cache/`.
+
+- Cache de pages maison (`web/app/advanced-cache.php`, `web/app/mu-plugins/cache-pages.php`) : un visiteur sans panier ni compte reçoit une copie de la page sans que WordPress démarre (environ 15 ms au lieu de 1 à 4 s chez IONOS). Une copie par adresse et par pays de vente, le pays étant deviné comme le fait WooCommerce : prix, devise et sélecteur « Langue et pays » restent justes. Panier, commande, compte, recherche, tris et filtres jamais en cache.
+- Vidé seul à chaque modification (produit, stock, page, article, rayon, menu, avis, réglages, taux de change, mises à jour du thème), copies valables 8 h au plus et jamais après minuit. Bouton « Vider le cache » dans la barre d'administration. Actif en production, `US_CACHE=false` dans le `.env` pour le couper.
+- L'identifiant de connexion n'apparaît plus : liste des comptes de l'API réservée aux personnes connectées, aperçu oEmbed sans auteur, comptes de l'équipe affichés « Univers Sensoriel » (mise à jour `nom-public-2026-12`) dans les articles, le flux RSS et les données Yoast.
+- XML-RPC coupé ; `readme.html`, `license.txt` et l'en-tête `X-Powered-By` ne donnent plus les versions installées (`.htaccess`).
+
 ## 1.9.0 – 3 décembre 2026
 
 Outils et services réglables dans l'administration. Fichiers à envoyer : `mise-en-ligne/mise-a-jour-2026-12-03-outils-services/`. La mise à jour `outils-services-2026-12` reprend ce qui était déjà réglé ailleurs (`GOOGLE_ANALYTICS_ID` du `.env`, Complianz, Yoast, Forminator).
