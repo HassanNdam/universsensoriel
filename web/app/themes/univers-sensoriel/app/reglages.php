@@ -426,6 +426,25 @@ function reglages_champs(): array
 }
 
 /**
+ * Tous les réglages de l'administration lus en une requête, une fois par page (performances) : SCF les range dans
+ * des options non chargées d'avance (options_…, une par champ et par ligne de liste), qu'il lit sinon une à une.
+ * Elles sont posées dans le cache des options de WordPress, que get_option() consulte d'abord.
+ */
+function amorcer_reglages(): void
+{
+    static $fait = false;
+    if ($fait) {
+        return;
+    }
+    $fait = true;
+    global $wpdb;
+    $lignes = $wpdb->get_results("SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE 'options\\_%' OR option_name LIKE '\\_options\\_%'");
+    foreach ($lignes as $ligne) {
+        wp_cache_add($ligne->option_name, $ligne->option_value, 'options');
+    }
+}
+
+/**
  * Valeur d'un réglage (voir REGLAGES pour les noms).
  * Jamais enregistré ou SCF désactivée → valeur d'origine ; image vide → image d'origine.
  */
@@ -437,6 +456,7 @@ function reglage(string $cle): mixed
     }
     $champ = reglages_champs()[$cle] ?? null;
     $origine = $champ[2] ?? null;
+    amorcer_reglages();
     $valeur = function_exists('get_field') ? get_field($cle, 'option') : null;
     if (($champ[0] ?? '') === 'image') {
         $valeur = $valeur ?: $origine;

@@ -31,6 +31,8 @@ function ids_offres(): array
         return [];
     }
     $ids = array_filter(array_map('intval', wc_get_product_ids_on_sale()));
+    // Type et statut de tous ces produits lus en une requête.
+    _prime_post_caches($ids, false, false);
 
     return array_values(array_filter($ids, fn ($id) => get_post_type($id) === 'product' && get_post_status($id) === 'publish'));
 }
@@ -76,10 +78,13 @@ function produits_nouveautes(int $nombre): array
         return [];
     }
 
-    return array_values(array_filter(
+    // Mémorisé : le menu et l'accueil le demandent tous deux.
+    static $memoire = [];
+
+    return $memoire[$nombre] ??= amorcer_images(array_values(array_filter(
         wc_get_products(['status' => 'publish', 'category' => ['nouveautes'], 'limit' => $nombre * 2, 'orderby' => 'date', 'order' => 'DESC']),
         fn ($p) => $p->get_image_id()
-    ));
+    )));
 }
 
 /** Référencement de la page Promotions : titre, description, adresse canonique. */
