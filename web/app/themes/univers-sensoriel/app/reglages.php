@@ -29,6 +29,29 @@ const PICTOS = [
     'etoile' => 'Étoile', 'coche' => 'Coche', 'plus' => 'Plus', 'sablier' => 'Sablier',
 ];
 
+/**
+ * Réseaux proposés dans Coordonnées › Réseaux sociaux : clé (= nom du picto, icone() dans app/helpers.php) => nom
+ * dans la liste de l'administration. Un réseau de plus : une ligne ici et son picto dans icone().
+ */
+const RESEAUX = [
+    'tiktok' => 'TikTok',
+    'instagram' => 'Instagram',
+    'facebook' => 'Facebook',
+    'youtube' => 'YouTube',
+    'pinterest' => 'Pinterest',
+    'snapchat' => 'Snapchat',
+    'whatsapp' => 'WhatsApp (chaîne ou groupe)',
+    'telegram' => 'Telegram',
+    'x' => 'X (Twitter)',
+    'threads' => 'Threads',
+    'linkedin' => 'LinkedIn',
+    'bluesky' => 'Bluesky',
+    'twitch' => 'Twitch',
+    'spotify' => 'Spotify',
+    'google' => 'Google (fiche de l\'établissement)',
+    'lien' => 'Autre lien',
+];
+
 /** Ambiances du bandeau d'événement (voir app/bandeau.php et resources/css/bandeau.css). */
 const AMBIANCES = [
     'noel' => 'Noël : neige et boules de sapin',
@@ -78,9 +101,13 @@ const REGLAGES = [
             ],
             'Réseaux sociaux' => [
                 'reseaux_titre' => ['texte', 'Titre', 'Nous suivre', 'Au-dessus des pictos, sur la page Contact.'],
-                'reseau_tiktok' => ['texte', 'TikTok', 'https://www.tiktok.com/@universsensorielkelle', 'Adresse complète du compte. Vide : pas de lien. Les liens s\'affichent dans le pied de page, la page Contact et les e-mails.'],
-                'reseau_instagram' => ['texte', 'Instagram', '', 'Exemple : https://www.instagram.com/nom-du-compte/'],
-                'reseau_facebook' => ['texte', 'Facebook', '', 'Exemple : https://www.facebook.com/nom-de-la-page'],
+                'reseaux' => ['liste', 'Comptes', [
+                    ['reseau' => 'tiktok', 'adresse' => 'https://www.tiktok.com/@universsensorielkelle'],
+                ], 'Un compte par ligne : choisir le réseau (son picto suit), coller l\'adresse complète. Glisser une ligne pour changer l\'ordre. Affichés dans le pied de page, la page Contact et les e-mails.', [
+                    'reseau' => ['choix', 'Réseau', 'instagram', '', RESEAUX],
+                    'adresse' => ['texte', 'Adresse', '', 'Exemple : https://www.instagram.com/nom-du-compte/'],
+                    'nom' => ['texte', 'Nom affiché', '', 'Facultatif (pour « Autre lien » : « Notre blog »…).'],
+                ]],
             ],
             'Boutiques' => [
                 'boutiques' => ['liste', 'Boutiques et points de retrait', [

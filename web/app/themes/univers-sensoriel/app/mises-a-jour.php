@@ -25,7 +25,36 @@ const MISES_A_JOUR = [
     'essais-maquillage-2026-12' => __NAMESPACE__ . '\\maj_essais_maquillage',
     'seo-nouveautes-2026-12' => __NAMESPACE__ . '\\maj_seo_nouveautes',
     'lettre-2026-12' => __NAMESPACE__ . '\\maj_lettre',
+    'reseaux-liste-2026-12' => __NAMESPACE__ . '\\maj_reseaux_liste',
 ];
+
+/**
+ * 03/12/2026 : les réseaux sociaux passent de trois champs (TikTok, Instagram, Facebook) à une liste où l'on choisit
+ * le réseau. Les adresses déjà saisies dans les anciens champs sont reprises, dans cet ordre ; une liste déjà
+ * enregistrée n'est pas touchée. Rien de saisi : la liste garde sa valeur d'origine (le compte TikTok).
+ */
+function maj_reseaux_liste(): bool
+{
+    if (get_option('options_reseaux', null) !== null) {
+        return true;
+    }
+    $lignes = [];
+    foreach (['tiktok', 'instagram', 'facebook'] as $cle) {
+        $adresse = trim((string) get_option('options_reseau_' . $cle, ''));
+        if ($adresse !== '') {
+            $lignes[] = ['reseau' => $cle, 'adresse' => $adresse, 'nom' => ''];
+        }
+    }
+    if ($lignes) {
+        update_field('field_us_reseaux', $lignes, 'option');
+    }
+    foreach (['tiktok', 'instagram', 'facebook'] as $cle) {
+        delete_option('options_reseau_' . $cle);
+        delete_option('_options_reseau_' . $cle);
+    }
+
+    return true;
+}
 
 /** Imports par tranches depuis l'administration : mise à jour => [fichier dans uploads/import, option du reste, libellé, [singulier, pluriel]]. */
 const IMPORTS_ADMIN = [
