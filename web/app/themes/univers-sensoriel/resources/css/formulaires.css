@@ -391,6 +391,12 @@
   margin-bottom: 0;
 }
 
+/* Vérification anti-robots (Outils et services) : sous l'adresse et le bouton, sur toute la largeur. */
+.formulaire-lettre .forminator-row:has(.forminator-field-captcha) {
+  grid-column: 1 / -1;
+  order: 1;
+}
+
 .formulaire-lettre .forminator-label {
   clip-path: inset(50%);
   height: 1px;

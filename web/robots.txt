@@ -1,19 +1,25 @@
+# robots.txt — universsensoriel.com (fichier fixe, servi sans passer par WordPress)
 User-agent: *
+
+# Administration et fichiers techniques de WooCommerce
+Disallow: /wp/wp-admin/
+Allow: /wp/wp-admin/admin-ajax.php
 Disallow: /app/uploads/wc-logs/
 Disallow: /app/uploads/woocommerce_transient_files/
 Disallow: /app/uploads/woocommerce_uploads/
-Disallow: /*?add-to-cart=
-Disallow: /*?*add-to-cart=
-Disallow: /wp/wp-admin/
-Allow: /wp/wp-admin/admin-ajax.php
 
-# START YOAST BLOCK
-# ---------------------------
-User-agent: *
-Disallow:
+# Pages propres à chaque visiteur
+Disallow: /panier/
+Disallow: /commande/
+Disallow: /mon-compte/
+Disallow: /en/panier/
+Disallow: /en/commande/
+Disallow: /en/mon-compte/
+
+# Adresses en double : ajout au panier, tri, recherche interne
+Disallow: /*add-to-cart=
+Disallow: /*orderby=
+Disallow: /*?s=
+Disallow: /*&s=
 
 Sitemap: https://universsensoriel.com/sitemap_index.xml
-# ---------------------------
-# END YOAST BLOCK
-# Fichier fixe (03/12/2026) : servi sans passer par WordPress, plus rapide pour les robots.
-# Même contenu que celui que fabriquaient WordPress, WooCommerce et Yoast ; à retoucher ici si besoin.

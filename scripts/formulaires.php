@@ -155,6 +155,14 @@ $formulaires = [
     ],
 ];
 
+// Vérification anti-robots (Univers Sensoriel › Outils et services, app/outils.php) : même champ dans chaque
+// formulaire, seulement quand les clés sont saisies.
+if (function_exists('App\champ_captcha') && App\champ_captcha()) {
+    foreach ($formulaires as $cle => $f) {
+        $formulaires[$cle]['champs'][] = ['wrapper_id' => "wrapper-{$cle}-captcha", 'fields' => [App\champ_captcha()]];
+    }
+}
+
 $identifiants = (array) get_option('us_formulaires', []);
 
 foreach ($formulaires as $cle => $f) {

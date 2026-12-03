@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Guide de l'administration · Univers Sensoriel</title>
+<style>
+@font-face { font-family: Marcellus; src: url(marcellus.woff2) format('woff2'); }
+@font-face { font-family: Jost; src: url(jost.woff2) format('woff2'); font-weight: 100 900; }
+@page { size: A4; margin: 0; }
+:root {
+  --sapin: #1F3124; --sapin-profond: #16241A; --ivoire: #F7F0E4; --blanc: #FFFDF9; --lin: #EADFCD;
+  --or: #AA742C; --bronze: #7B4C0F; --or-clair: #E3B56F; --mousse: #4F5A4C;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 400 10.5pt/1.5 Jost, sans-serif; color: var(--sapin); background: #ddd; }
+h1, h2, h3 { font-family: Marcellus, serif; font-weight: 400; }
+.page { width: 210mm; height: 297mm; background: var(--blanc); position: relative; overflow: hidden;
+  padding: 16mm 16mm 18mm; page-break-after: always; display: flex; flex-direction: column; gap: 5mm; }
+.page:last-child { page-break-after: auto; }
+.pied { position: absolute; left: 16mm; right: 16mm; bottom: 8mm; display: flex; justify-content: space-between;
+  font-size: 8pt; color: var(--mousse); border-top: 1px solid var(--lin); padding-top: 2.5mm; }
+.pied a { color: inherit; text-decoration: none; }
+
+/* En-tête de chapitre */
+.chapitre { display: flex; align-items: baseline; gap: 5mm; }
+.chapitre .num { font-family: Marcellus, serif; font-size: 34pt; line-height: 1; color: var(--bronze); }
+.chapitre h2 { font-size: 22pt; line-height: 1.1; }
+.chapitre .ou { margin-left: auto; font-size: 8.5pt; background: var(--ivoire); border: 1px solid var(--lin);
+  padding: 1mm 3mm; border-radius: 2px; white-space: nowrap; }
+.chapitre .ou b { font-weight: 500; }
+.rubrique { font-family: Marcellus, serif; font-size: 13pt; color: var(--sapin); margin-top: 1mm; }
+
+/* Étapes */
+.etapes { list-style: none; display: grid; gap: 2.2mm; }
+.etapes li { display: grid; grid-template-columns: 7mm 1fr; align-items: start; }
+.pastille { width: 6mm; height: 6mm; border-radius: 50%; background: var(--or); color: #fff;
+  font: 600 8.5pt/6mm Arial, sans-serif; text-align: center; display: inline-block; }
+.libre .pastille { background: none; color: var(--sapin); box-shadow: inset 0 0 0 1px var(--sapin); }
+.etapes b, p b { font-weight: 500; }
+.k { font-weight: 500; background: var(--ivoire); border: 1px solid var(--lin); border-radius: 2px; padding: 0 1.4mm; white-space: nowrap; }
+
+/* Captures */
+figure { border: 1px solid var(--lin); border-radius: 4px; overflow: hidden; background: #f0f0f1;
+  box-shadow: 0 1.5mm 4mm rgba(31,49,36,.08); }
+figure img { display: block; width: 100%; height: auto; }
+.page > * { flex-shrink: 0; }
+.coupe img { height: 100%; object-fit: cover; object-position: left top; }
+
+/* Encadrés */
+.astuce { background: var(--ivoire); border-left: 1mm solid var(--or); padding: 2.5mm 4mm; font-size: 9.5pt; border-radius: 0 3px 3px 0; }
+.astuce b { font-weight: 500; }
+.attention { background: var(--sapin); color: var(--ivoire); padding: 2.5mm 4mm; font-size: 9.5pt; border-radius: 3px; }
+.attention b { color: var(--or-clair); font-weight: 500; }
+
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: start; }
+.deux-g { display: grid; grid-template-columns: 1.35fr 1fr; gap: 6mm; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 4mm; }
+
+/* Couverture */
+.couverture { background: var(--sapin); color: var(--ivoire); justify-content: space-between; padding: 22mm 20mm 16mm; }
+.couverture .logo { width: 82mm; }
+.couverture h1 { font-size: 40pt; line-height: 1.05; }
+.couverture h1 em { font-style: normal; color: var(--or-clair); }
+.couverture .sous { font-size: 12pt; margin-top: 6mm; color: var(--lin); max-width: 120mm; }
+.couverture .menu-carte { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.couverture .menu-carte div { border: 1px solid rgba(227,181,111,.35); border-radius: 3px; padding: 3mm; font-size: 9pt; color: var(--lin); }
+.couverture .menu-carte b { display: block; font-family: Marcellus, serif; font-weight: 400; font-size: 12pt; color: var(--or-clair); }
+.couverture .bas { display: flex; justify-content: space-between; font-size: 8.5pt; color: var(--lin); border-top: 1px solid rgba(234,223,205,.25); padding-top: 3mm; }
+.couverture .bas a { color: inherit; text-decoration: none; }
+
+/* Carte « Je veux… » */
+.carte { width: 100%; border-collapse: collapse; font-size: 9.8pt; }
+.carte td { padding: 2.1mm 3mm; border-bottom: 1px solid var(--lin); vertical-align: top; }
+.carte td:first-child { width: 46%; }
+.carte td:last-child { font-weight: 500; }
+.carte tr.titre td { font-family: Marcellus, serif; font-weight: 400; font-size: 11.5pt; color: var(--bronze); border-bottom: 1px solid var(--or); padding-top: 4mm; }
+.carte .p { color: var(--mousse); font-weight: 400; float: right; }
+
+.regles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.regles div { background: var(--ivoire); border-radius: 3px; padding: 3.5mm; font-size: 9.3pt; }
+.regles b { display: block; font-family: Marcellus, serif; font-weight: 400; font-size: 12pt; margin-bottom: 1mm; }
+
+.statuts { width: 100%; border-collapse: collapse; font-size: 9.3pt; }
+.statuts td { padding: 1.6mm 2.5mm; border-bottom: 1px solid var(--lin); vertical-align: top; }
+.statuts td:first-child { width: 33%; }
+.tag { display: inline-block; padding: .3mm 2mm; border-radius: 2px; font-size: 8.5pt; font-weight: 500; }
+.t-gris { background: #e5e5e5; } .t-vert { background: #c6e1c6; color: #2c4700; } .t-bleu { background: #c8d7e1; color: #2e4453; }
+.t-orange { background: #f8dda7; color: #573b00; } .t-rouge { background: #eba3a3; color: #761919; }
+</style>
+</head>
+<body>
+
+<!-- 1. Couverture -->
+<section class="page couverture">
+  <img class="logo" src="logo-univers-sensoriel-clair.png" alt="Univers Sensoriel by K.Elle">
+  <div>
+    <h1>Guide de<br><em>l'administration</em></h1>
+    <p class="sous">Les écrans du site que vous utiliserez au quotidien, pas à pas.</p>
+  </div>
+  <div class="menu-carte">
+    <div><b>Réglages</b>Coordonnées, textes, bandeau, documentation</div>
+    <div><b>Boutique</b>Produits, photos, prix, référencement</div>
+    <div><b>Ventes</b>Commandes et pages du site</div>
+    <div><b>Lettre</b>Contacts, campagnes, envois</div>
+  </div>
+  <div class="bas"><span>Univers Sensoriel by K.Elle · Décembre 2026</span><a href="https://hassan-ndam.com">Site réalisé par hassan-ndam.com</a></div>
+</section>
+
+<!-- 2. Je veux… -->
+<section class="page">
+  <div class="chapitre"><h2>Je veux…</h2></div>
+  <table class="carte">
+    <tr class="titre"><td colspan="2">Réglages du site</td></tr>
+    <tr><td>Changer le téléphone, l'e-mail, WhatsApp, un réseau social</td><td>Univers Sensoriel › Coordonnées <span class="p">p. 4</span></td></tr>
+    <tr><td>Changer un texte de l'accueil ou du site</td><td>Univers Sensoriel › Accueil / Textes du site <span class="p">p. 5</span></td></tr>
+    <tr><td>Annoncer une promotion en haut du site</td><td>Univers Sensoriel › Bandeau et événements <span class="p">p. 6</span></td></tr>
+    <tr><td>Mettre un catalogue ou un certificat en ligne</td><td>Univers Sensoriel › Documentation <span class="p">p. 7</span></td></tr>
+    <tr class="titre"><td colspan="2">Boutique</td></tr>
+    <tr><td>Ajouter ou modifier un produit, un prix, une photo</td><td>Produits <span class="p">p. 8–9</span></td></tr>
+    <tr><td>Soigner l'apparence d'un produit dans Google</td><td>Produits › bloc Yoast SEO <span class="p">p. 10</span></td></tr>
+    <tr><td>Préparer et expédier une commande</td><td>WooCommerce › Commandes <span class="p">p. 11</span></td></tr>
+    <tr><td>Modifier une page (livraison, FAQ, CGV…)</td><td>Pages <span class="p">p. 12</span></td></tr>
+    <tr class="titre"><td colspan="2">Lettre d'information</td></tr>
+    <tr><td>Ajouter ou importer des contacts</td><td>Lettre › Contacts / Importer <span class="p">p. 13</span></td></tr>
+    <tr><td>Écrire et envoyer une campagne</td><td>Lettre › Nouvelle campagne <span class="p">p. 14</span></td></tr>
+    <tr><td>Préparer l'e-mail de Noël, de la Saint-Valentin…</td><td>Lettre › Événements <span class="p">p. 15</span></td></tr>
+  </table>
+  <div class="rubrique" style="margin-top:3mm">Trois règles</div>
+  <div class="regles">
+    <div><b>Enregistrer</b>Rien n'est pris en compte avant le bouton bleu : Enregistrer, Mettre à jour ou Publier.</div>
+    <div><b>Vérifier</b>Ouvrez la page du site après chaque changement : connectée, vous voyez le site tel quel.</div>
+    <div><b>Corbeille</b>Un produit ou une page supprimés restent 30 jours dans la Corbeille, d'où on peut les restaurer.</div>
+  </div>
+  <div class="pied"><span>Univers Sensoriel · Guide de l'administration</span><span>2</span></div>
+</section>
+
+<!-- 3. Se connecter -->
+<section class="page">
+  <div class="chapitre"><span class="num">01</span><h2>Se connecter</h2></div>
+  <div class="deux-g">
+    <div class="col">
+      <ol class="etapes libre">
+        <li><span class="pastille">1</span><span>Ouvrez <span class="k">universsensoriel.com/wp/wp-admin</span> (à garder en favori).</span></li>
+        <li><span class="pastille">2</span><span>Saisissez votre identifiant (ou votre e-mail) et votre mot de passe, puis <b>Se connecter</b>.</span></li>
+        <li><span class="pastille">3</span><span>Mot de passe perdu : <b>Mot de passe oublié ?</b> envoie un lien par e-mail.</span></li>
+      </ol>
+      <div class="rubrique">Le menu de gauche</div>
+      <p>Deux entrées sont propres au site :</p>
+      <ol class="etapes">
+        <li><span class="pastille">1</span><span><b>Univers Sensoriel</b> : coordonnées, textes, bandeau, documentation.</span></li>
+        <li><span class="pastille">2</span><span><b>Lettre</b> : contacts et campagnes e-mail.</span></li>
+      </ol>
+      <p>Plus bas : <b>Pages</b>, <b>WooCommerce</b> (commandes) et <b>Produits</b>.</p>
+      <div class="astuce">La barre noire en haut de l'écran mène au site (<b>Univers Sensoriel</b>) et revient à l'administration.</div>
+    </div>
+    <div class="col">
+      <figure><img src="../captures/menu.jpg" alt=""></figure>
+    </div>
+  </div>
+  <figure style="width:46%; align-self:center"><img src="../captures/connexion.jpg" alt=""></figure>
+  <div class="pied"><span>Univers Sensoriel · Guide de l'administration</span><span>3</span></div>
+</section>
+
+<!-- 4. Coordonnées -->
+<section class="page">
+  <div class="chapitre"><span class="num">02</span><h2>Coordonnées</h2><span class="ou">Univers Sensoriel › <b>Coordonnées</b></span></div>
+  <p>Saisies une fois, elles s'affichent partout : en-tête, pied de page, page Contact, e-mails.</p>
+  <figure><img src="../captures/coordonnees.jpg" alt=""></figure>
+  <ol class="etapes">
+    <li><span class="pastille">1</span><span>Choisissez l'onglet : <b>Maison</b> (nom, devise), <b>Contact</b>, <b>Réseaux sociaux</b>, <b>Boutiques</b> (adresse, horaires), <b>Mentions légales</b>.</span></li>
+    <li><span class="pastille">2</span><span>Modifiez le champ, puis <b>Enregistrer</b>.</span></li>
+  </ol>
+  <div class="astuce"><b>WhatsApp</b> : chiffres seuls, avec l'indicatif, sans le 0 ni le + : <span class="k">33605784011</span>.<br>
+  <b>Adresse e-mail</b> : c'est aussi elle qui reçoit les messages du formulaire de contact.</div>
+  <div class="astuce"><b>Réseaux sociaux</b> : une ligne par compte. Choisissez le réseau, collez l'adresse complète du profil ; le picto suit.</div>
+  <div class="pied"><span>Univers Sensoriel · Guide de l'administration</span><span>4</span></div>
+</section>
+
+<!-- 5. Textes -->
+<section class="page">
+  <div class="chapitre"><span class="num">03</span><h2>Textes du site</h2><span class="ou">Univers Sensoriel › <b>Accueil</b> · <b>Textes du site</b></span></div>
+  <p><b>Accueil</b> : chaque bloc de la page d'accueil a son onglet (Ouverture, Essentiels, La Maison…). <b>Textes du site</b> : le reste (garanties, pied de page, fiche produit, panier, page introuvable…).</p>
+  <figure><img src="../captures/textes.jpg" alt=""></figure>
+  <ol class="etapes">
+    <li><span class="pastille">1</span><span>Cliquez sur l'onglet du bloc à changer.</span></li>
+    <li><span class="pastille">2</span><span>Modifiez le texte, ou <b>Ajouter une ligne</b> dans une liste (glisser une ligne change l'ordre).</span></li>
+    <li><span class="pastille">3</span><span><b>Enregistrer</b>, puis vérifiez sur le site.</span></li>
+  </ol>
+  <div class="deux">
+    <div class="astuce">Des mots entre <b>*étoiles*</b> s'affichent en or dans les grands titres :<br><span class="k">Parfums et rituels pour *éveiller les sens*</span></div>
+    <div class="astuce">Les mots entre accolades se remplacent seuls : <span class="k">{seuil}</span> = montant de la livraison offerte, <span class="k">{annee}</span> = année en cours. À laisser tels quels.</div>
+  </div>
+  <div class="pied"><span>Univers Sensoriel · Guide de l'administration</span><span>5</span></div>
+</section>
+
+<!-- 6. Bandeau -->
+<section class="page">
+  <div class="chapitre"><span class="num">04</span><h2>Bandeau et événements</h2><span class="ou">Univers Sensoriel › <b>Bandeau et événements</b></span></div>
+  <p>La bande tout en haut du site. Onglet <b>Messages permanents</b> : jusqu'à trois messages qui défilent (livraison offerte, retrait à Metz…). Onglet <b>Événements</b> : Noël, Black Friday, Saint-Valentin…, chacun avec ses couleurs et son compte à rebours.</p>
+  <figure class="coupe" style="height:118mm"><img src="../captures/bandeau-evenements.jpg" alt=""></figure>
+  <ol class="etapes libre">
+    <li><span class="pastille">1</span><span>Onglet <b>Événements</b>, puis <b>Ajouter une ligne</b> (ou modifiez une ligne existante).</span></li>
+    <li><span class="pastille">2</span><span>Choisissez l'<b>Ambiance</b> : couleurs et illustrations suivent.</span></li>
+    <li><span class="pastille">3</span><span>Titre court, message d'une ligne, texte et adresse du lien (<span class="k">/promotions/</span>).</span></li>
+    <li><span class="pastille">4</span><span><b>Premier jour</b> et <b>Dernier jour</b> : il s'affiche et disparaît seul. <b>Enregistrer</b>.</span></li>
+  </ol>
+  <div class="astuce">Pour voir un événement avant sa date : ajoutez <span class="k">?evenement=noel</span> à l'adresse d'une page du site (connectée).</div>
+  <div class="pied"><span>Univers Sensoriel · Guide de l'administration</span><span>6</span></div>
+</section>
+
+<!-- 7. Documentation -->
+<section class="page">
+  <div class="chapitre"><span class="num">05</span><h2>Documentation</h2><span class="ou">Univers Sensoriel › <b>Documentation</b></span></div>
+  <p>Catalogues et certificats en PDF, sur la page « Documentation et certifications » (lien dans le pied de page).</p>
+  <figure><img src="../captures/documentation.jpg" alt=""></figure>
+  <ol class="etapes libre">
+    <li><span class="pastille">1</span><span>Sous <b>Documents</b>, cliquez sur <b>Ajouter une ligne</b>.</span></li>
+    <li><span class="pastille">2</span><span>Titre (<span class="k">Olfazeta</span>), rubrique (Catalogues, Certificats…), puis <b>Ajouter un fichier</b> pour envoyer le PDF.</span></li>
+    <li><span class="pastille">3</span><span>Facultatif : une <b>Couverture</b> (image carrée) et une ligne de précision.</span></li>
+    <li><span class="pastille">4</span><span><b>Enregistrer</b>.</span></li>
+  </ol>
+  <div class="astuce">Pour retirer un document sans le supprimer : décochez <b>Afficher sur le site</b>.</div>
+  <div class="pied"><span>Univers Sensoriel · Guide de l'administration</span><span>7</span></div>
+</section>
+
+<!-- 8. Produits -->
+<section class="page">
+  <div class="chapitre"><span class="num">06</span><h2>Produits</h2><span class="ou"><b>Produits</b> › Ajouter un nouveau produit</span></div>
+  <p>Pour modifier : <b>Produits</b>, cliquez sur le nom. Pour créer : <b>Ajouter un nouveau produit</b>. Le plus rapide : ouvrir un produit proche, puis <b>Copier vers un nouveau brouillon</b>.</p>
+  <figure class="coupe" style="height:128mm"><img src="../captures/produit.jpg" alt=""></figure>
+  <ol class="etapes">
+    <li><span class="pastille">1</span><span><b>Nom</b> du produit.</span></li>
+    <li><span class="pastille">2</span><span><b>Description</b> : le texte complet de la fiche (notes, conseils d'utilisation). Plus bas, la <b>Description courte</b> s'affiche près du prix : deux lignes suffisent.</span></li>
+    <li><span class="pastille">3</span><span><b>Publier</b> (nouveau produit) ou <b>Mettre à jour</b>. <b>Enregistrer le brouillon</b> le garde invisible sur le site.</span></li>
+  </ol>
+  <div class="deux">
+    <div class="astuce"><b>Catégorie</b> : colonne de droite, <b>Catégories de produits</b>, cochez le rayon (Parfums femme, Maquillage…). Cochez aussi <b>Nouveautés</b> pour qu'il y apparaisse.</div>
+    <div class="astuce"><b>Maquillage</b> : le bloc <b>Photo au survol</b> (colonne de droite) accueille une photo du produit porté, montrée au passage de la souris.</div>
+  </div>
+  <div class="pied"><span>Univers Sensoriel · Guide de l'administration</span><span>8</span></div>
+</section>
+
+<!-- 9. Prix et photos -->
+<section class="page">
+  <div class="chapitre"><span class="num">06</span><h2>Prix et photos</h2></div>
+  <div class="rubrique">Prix et promotion</div>
+  <div class="deux">
+    <figure><img src="../captures/produit-donnees.jpg" alt=""></figure>
+    <div class="col">
+      <p>Sous la description, bloc <b>Données produit</b>, onglet <b>Général</b> :</p>
+      <ol class="etapes">
+        <li><span class="pastille">1</span><span><b>Prix normal</b>.</span></li>
+        <li><span class="pastille">2</span><span><b>Prix promo</b> : le produit passe seul dans la page Promotions. Videz le champ pour arrêter la promotion.</span></li>
+      </ol>
+      <p>Les prix en francs suisses et en FCFA se calculent seuls. Le stock se règle dans l'onglet <b>Inventaire</b>.</p>
+    </div>
+  </div>
+  <div class="rubrique">Photos</div>
+  <div class="deux" style="grid-template-columns: .66fr 1.34fr">
+    <figure><img src="../captures/produit-images.jpg" alt=""></figure>
+    <div class="col">
+      <ol class="etapes">
+        <li><span class="pastille">1</span><span><b>Image du produit</b> : la photo principale, sur les cartes et en tête de fiche. Cliquez dessus, puis <b>Téléverser des fichiers</b>.</span></li>
+        <li><span class="pastille">2</span><span><b>Galerie produit</b> : les photos suivantes (ambiance, détails, nuancier). Glissez-les pour changer l'ordre.</span></li>
+      </ol>
+      <div class="astuce">Photo carrée, au moins 1 000 px de côté, fond blanc ou transparent. Nommez le fichier avec le produit : <span class="k">scented-love-25.png</span>, pas <span class="k">IMG_2041.png</span>.</div>
+      <div class="astuce">Dans la fenêtre de la photo, remplissez le <b>Texte alternatif</b> (ce qu'on voit sur la photo) : Google le lit.</div>
+    </div>
+  </div>
+  <div class="pied"><span>Univers Sensoriel · Guide de l'administration</span><span>9</span></div>
+</section>
+
+<!-- 10. Référencement -->
+<section class="page">
+  <div class="chapitre"><span class="num">06</span><h2>Référencement</h2><span class="ou">Produit › bloc <b>Yoast SEO</b></span></div>
+  <p>Sous la description de chaque produit (et de chaque page), le bloc <b>Yoast SEO</b> règle ce que Google affiche. L'<b>Aperçu Google</b> montre le résultat en direct.</p>
+  <div class="deux" style="grid-template-columns: 1.15fr .85fr">
+    <figure><img src="../captures/produit-seo.jpg" alt=""></figure>
+    <div class="col">
+      <ol class="etapes libre">
+        <li><span class="pastille">1</span><span><b>Expression clé principale</b> (en haut du bloc) : ce qu'une cliente taperait dans Google, par exemple <span class="k">extrait de parfum femme</span>.</span></li>
+        <li><span class="pastille">2</span><span><b>Titre SEO</b> : le titre bleu dans Google, 60 caractères au plus.</span></li>
+        <li><span class="pastille">3</span><span><b>Méta description</b> : les deux lignes grises dessous, une phrase de 120 à 155 caractères.</span></li>
+        <li><span class="pastille">4</span><span><b>Mettre à jour</b> le produit.</span></li>
+      </ol>
+      <div class="astuce">La barre sous chaque champ passe au vert quand la longueur est bonne. Visez la pastille verte, sans s'y acharner : un texte clair compte plus qu'un score.</div>
+    </div>
+  </div>
+  <div class="pied"><span>Univers Sensoriel · Guide de l'administration</span><span>10</span></div>
+</section>
+
+<!-- 10. Commandes -->
+<section class="page">
+  <div class="chapitre"><span class="num">07</span><h2>Commandes</h2><span class="ou">WooCommerce › <b>Commandes</b></span></div>
+  <p>Chaque commande payée arrive aussi par e-mail. Dans la liste, cliquez sur le numéro pour l'ouvrir.</p>
+  <figure><img src="../captures/commande.jpg" alt=""></figure>
+  <div class="deux-g">
+    <ol class="etapes">
+      <li><span class="pastille">1</span><span>Préparez le colis, puis passez l'<b>État</b> à <b>Terminée</b>.</span></li>
+      <li><span class="pastille">2</span><span><b>Mettre à jour</b> : la cliente reçoit « Votre colis est parti » (ou « Votre commande est prête » pour un retrait à Metz).</span></li>
+    </ol>
+    <div class="astuce">Numéro de suivi : dans <b>Notes de commande</b>, collez le numéro, réglez <b>Visibilité</b> sur la note au client, puis <b>Ajouter une note</b>. Elle le reçoit par e-mail.</div>
+  </div>
+  <table class="statuts">
+    <tr><td><span class="tag t-orange">En attente de paiement</span></td><td>Pas encore payée. Rien à envoyer.</td></tr>
+    <tr><td><span class="tag t-vert">En cours</span></td><td>Payée : à préparer.</td></tr>
+    <tr><td><span class="tag t-bleu">Terminée</span></td><td>Expédiée ou remise.</td></tr>
+    <tr><td><span class="tag t-gris">Annulée</span> <span class="tag t-gris">Remboursée</span></td><td>Remboursement : bouton <b>Remboursement</b> sous les articles de la commande.</td></tr>
+  </table>
+  <div class="pied"><span>Univers Sensoriel · Guide de l'administration</span><span>11</span></div>
+</section>
+
+<!-- 11. Pages -->
+<section class="page">
+  <div class="chapitre"><span class="num">08</span><h2>Pages du site</h2><span class="ou"><b>Pages</b></span></div>
+  <p>Livraison et retours, Questions fréquentes, Notre boutique, CGV, Mentions légales… Toutes sont dans <b>Pages</b>.</p>
+  <figure><img src="../captures/pages.jpg" alt="" style="height:62mm; object-fit:cover; object-position:top"></figure>
+  <ol class="etapes libre">
+    <li><span class="pastille">1</span><span>Voir la page sur le site : survolez son titre, puis <b>Voir</b>.</span></li>
+    <li><span class="pastille">2</span><span>La modifier : cliquez sur son titre. La page s'ouvre telle qu'elle apparaît : cliquez dans le texte et écrivez.</span></li>
+    <li><span class="pastille">3</span><span>Ajouter un paragraphe, un titre, une image : bouton <b>+</b> en haut à gauche.</span></li>
+    <li><span class="pastille">4</span><span><b>Enregistrer</b> en haut à droite.</span></li>
+  </ol>
+  <figure><img src="../captures/page-edition.jpg" alt=""></figure>
+  <div class="astuce">Les adresses, horaires et numéros affichés dans les pages viennent des <b>Coordonnées</b> : changez-les là-bas, pas dans la page.</div>
+  <div class="pied"><span>Univers Sensoriel · Guide de l'administration</span><span>12</span></div>
+</section>
+
+<!-- 12. Contacts -->
+<section class="page">
+  <div class="chapitre"><span class="num">09</span><h2>Lettre : les contacts</h2><span class="ou"><b>Lettre</b> › Contacts</span></div>
+  <p>Les inscriptions du site (formulaire du pied de page, case cochée au paiement) arrivent seules dans la liste.</p>
+  <figure><img src="../captures/contacts.jpg" alt=""></figure>
+  <ol class="etapes">
+    <li><span class="pastille">1</span><span><b>Ajouter un contact</b> : e-mail, prénom (repris dans les e-mails), groupe. <b>Ajouter le contact</b>.</span></li>
+    <li><span class="pastille">2</span><span><b>Importer</b> : collez une liste d'adresses (une par ligne) ou envoyez un fichier CSV. Les doublons sont ignorés.</span></li>
+    <li><span class="pastille">3</span><span>Filtrez par statut :</span></li>
+  </ol>
+  <table class="statuts">
+    <tr><td><span class="tag t-vert">Abonné·e</span></td><td>Reçoit les campagnes.</td></tr>
+    <tr><td><span class="tag t-orange">À vérifier</span></td><td>Adresse douteuse (test, robot) : ne reçoit rien. Si elle est bonne, ouvrez le contact et passez-le en Abonné·e.</td></tr>
+    <tr><td><span class="tag t-gris">Désinscrit·e</span></td><td>A cliqué sur « se désinscrire ». Ne pas le réabonner sans sa demande.</td></tr>
+  </table>
+  <div class="astuce"><b>Groupes</b> : pour écrire à une partie des contacts seulement (anciens clients, clients du site…). Un nouveau groupe se crée en tapant son nom dans la fiche du contact.</div>
+  <div class="pied"><span>Univers Sensoriel · Guide de l'administration</span><span>13</span></div>
+</section>
+
+<!-- 13. Campagne -->
+<section class="page">
+  <div class="chapitre"><span class="num">10</span><h2>Lettre : une campagne</h2><span class="ou"><b>Lettre</b> › Nouvelle campagne</span></div>
+  <p>Une campagne, c'est un e-mail envoyé à vos abonnés : une nouveauté, une promotion, une fête.</p>
+  <div class="deux-g" style="grid-template-columns: 1.3fr 1fr">
+    <figure><img src="../captures/campagne.jpg" alt=""></figure>
+    <div class="col">
+      <div class="rubrique">Écrire</div>
+      <ol class="etapes">
+        <li><span class="pastille">1</span><span><b>Objet</b> de l'e-mail.</span></li>
+        <li><span class="pastille">2</span><span><b>Texte</b>. <span class="k">{prenom}</span> devient le prénom du contact.</span></li>
+        <li><span class="pastille">3</span><span><b>Visuel</b> (Noël, Saint-Valentin…), <b>grand titre</b>, <b>texte d'aperçu</b> (ligne grise après l'objet) et <b>bouton</b> vers une page du site.</span></li>
+        <li><span class="pastille">7</span><span><b>Destinataires</b> : tous les abonnés, ou certains groupes.</span></li>
+      </ol>
+      <div class="rubrique">Envoyer</div>
+      <ol class="etapes">
+        <li><span class="pastille">4</span><span><b>Envoyer l'essai</b> à votre adresse : relisez-le sur téléphone.</span></li>
+        <li><span class="pastille">5</span><span><b>Envoyer maintenant</b>,</span></li>
+        <li><span class="pastille">6</span><span>ou choisissez une date et une heure, puis <b>Programmer</b>.</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="attention"><b>Un envoi parti ne s'annule pas.</b> Toujours un essai avant. Le lien de désinscription est ajouté seul en bas de l'e-mail.</div>
+  <div class="pied"><span>Univers Sensoriel · Guide de l'administration</span><span>14</span></div>
+</section>
+
+<!-- 14. Envoi, événements -->
+<section class="page">
+  <div class="chapitre"><span class="num">10</span><h2>Lettre : envois et événements</h2></div>
+  <div class="rubrique">Après l'envoi</div>
+  <p>Les e-mails partent par paquets de 30 chaque minute. La campagne affiche son bilan : envoyés, échecs, désinscriptions. Pour en refaire une semblable : <b>Dupliquer</b>. Toutes les campagnes sont dans <b>Lettre › Campagnes</b>.</p>
+  <div class="rubrique">Les e-mails des fêtes, déjà écrits</div>
+  <p><b>Lettre › Événements</b> reprend les événements du bandeau (page 6). Pour chacun, <b>Préparer l'e-mail</b> crée une campagne déjà rédigée, avec son visuel et une date d'envoi proposée le premier jour à 9 h.</p>
+  <figure><img src="../captures/evenements.jpg" alt=""></figure>
+  <ol class="etapes libre">
+    <li><span class="pastille">1</span><span><b>Préparer l'e-mail</b> sur la ligne de l'événement.</span></li>
+    <li><span class="pastille">2</span><span>Relisez, ajustez le texte, envoyez-vous un essai.</span></li>
+    <li><span class="pastille">3</span><span><b>Programmer</b> (date déjà remplie) ou <b>Envoyer maintenant</b>.</span></li>
+  </ol>
+  <div class="astuce">Un nouvel événement ajouté ici s'ajoute aussi au bandeau du site, et inversement : il n'y a qu'une seule liste.</div>
+  <div class="pied"><span>Univers Sensoriel · Guide de l'administration</span><a href="https://hassan-ndam.com">Site réalisé par hassan-ndam.com</a></div>
+</section>
+
+</body>
+</html>
