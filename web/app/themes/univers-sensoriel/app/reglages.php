@@ -17,7 +17,8 @@
  * {annee} = année en cours. Dans un titre : *mots* = mots en or.
  *
  * Champ : 'cle' => [type, libellé, valeur d'origine, aide, options].
- * Types : texte, zone, courriel, image, choix, rayon, rayons, date (AAAAMMJJ), case (oui / non), liste (options = sous-champs).
+ * Types : texte, zone, courriel, secret (masqué à l'écran), image, choix, rayon, rayons, date (AAAAMMJJ), case (oui / non),
+ * liste (options = sous-champs).
  */
 
 namespace App;
@@ -407,6 +408,28 @@ const REGLAGES = [
             ],
         ],
     ],
+    // Recopiés à l'enregistrement dans Complianz, Yoast et Forminator : voir app/outils.php.
+    'us-outils' => [
+        'titre' => 'Outils et services',
+        'onglets' => [
+            'Mesure d\'audience' => [
+                'google_analytics' => ['texte', 'Google Analytics', '', 'Identifiant de mesure, de la forme G-XXXXXXXXXX (Google Analytics › Administration › Flux de données). Chargé seulement si le visiteur accepte la mesure d\'audience. Vide : aucune mesure.'],
+            ],
+            'Vérification du site' => [
+                'search_console' => ['texte', 'Google Search Console', '', 'Méthode « Balise HTML » : coller la balise donnée par Google, ou seulement son code. Inutile si le domaine est validé par DNS.'],
+                'bing_webmaster' => ['texte', 'Bing Webmaster Tools', '', 'Même principe : la balise ou son code.'],
+            ],
+            'Anti-robots' => [
+                'captcha_service' => ['choix', 'Service', 'turnstile', 'Vérifie que les formulaires Contact et Lettre sont remplis par une personne.', [
+                    'turnstile' => 'Cloudflare Turnstile : sans cookie (conseillé)',
+                    'recaptcha' => 'Google reCAPTCHA v3 : invisible, cookies Google',
+                    'hcaptcha' => 'hCaptcha',
+                ]],
+                'captcha_cle' => ['texte', 'Clé du site', '', 'Donnée par le service à la création du widget, pour le domaine universsensoriel.com.'],
+                'captcha_secret' => ['secret', 'Clé secrète', '', 'Les deux clés vides : pas de vérification.'],
+            ],
+        ],
+    ],
 ];
 
 /** Tous les réglages à plat : cle => [type, libellé, valeur d'origine, aide, options]. */
@@ -684,6 +707,7 @@ function reglage_scf(string $cle, array $champ, string $prefixe = ''): array
     return $scf + match ($type) {
         'zone' => ['type' => 'textarea', 'rows' => 3, 'new_lines' => '', 'default_value' => $origine],
         'courriel' => ['type' => 'email', 'default_value' => $origine],
+        'secret' => ['type' => 'password'],
         // Dans une liste, la photo en vignette : l'écran reste compact.
         'image' => ['type' => 'image', 'return_format' => 'id', 'preview_size' => $prefixe === '' ? 'medium' : 'thumbnail', 'library' => 'all'],
         'fichier' => ['type' => 'file', 'return_format' => 'id', 'library' => 'all', 'mime_types' => 'pdf,jpg,jpeg,png,webp'],

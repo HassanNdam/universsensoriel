@@ -146,6 +146,12 @@ Config::define('NONCE_SALT', env('NONCE_SALT'));
 Config::define('US_MAINTENANCE', env('US_MAINTENANCE') ?? WP_ENV !== 'production');
 
 /**
+ * Cache de pages (web/app/advanced-cache.php et web/app/mu-plugins/cache-pages.php). Actif en production.
+ * Pour forcer : US_CACHE=true ou US_CACHE=false dans le .env.
+ */
+Config::define('WP_CACHE', env('US_CACHE') ?? WP_ENV === 'production');
+
+/**
  * Custom Settings
  */
 Config::define('AUTOMATIC_UPDATER_DISABLED', true);

@@ -6,8 +6,8 @@
  * Tout est décrit ici puis écrit dans Complianz ; une empreinte évite de réécrire une configuration inchangée.
  * US_SEED_FORCE=1 réécrit tout. La typographie et les boutons du bandeau sont dans le thème (resources/css/cookies.css).
  *
- * Mesure d'audience : renseigner GOOGLE_ANALYTICS_ID='G-XXXXXXXXXX' dans le .env. Complianz charge alors
- * Google Analytics, seulement après accord. Sans identifiant, rien n'est chargé.
+ * Mesure d'audience : identifiant saisi dans Univers Sensoriel › Outils et services (app/outils.php). Complianz
+ * charge alors Google Analytics, seulement après accord. Sans identifiant, rien n'est chargé.
  *
  * Lancer seul : php vendor/wp-cli/wp-cli/php/boot-fs.php eval-file scripts/cookies.php --user=admin
  */
@@ -18,7 +18,7 @@ if (! function_exists('cmplz_update_option')) {
 }
 
 $coordonnees = function_exists('App\\coordonnees') ? App\coordonnees() : [];
-$analytics = trim((string) (function_exists('Env\\env') ? Env\env('GOOGLE_ANALYTICS_ID') : getenv('GOOGLE_ANALYTICS_ID')));
+$analytics = function_exists('App\\outil') ? App\outil('google_analytics') : '';
 $idPage = fn(string $slug) => (int) (get_page_by_path($slug, OBJECT, 'page')->ID ?? 0);
 
 // Pages reliées au bandeau : la politique de cookies est écrite par Complianz, les deux autres sont celles du site.

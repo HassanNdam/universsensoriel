@@ -26,7 +26,74 @@ const MISES_A_JOUR = [
     'seo-nouveautes-2026-12' => __NAMESPACE__ . '\\maj_seo_nouveautes',
     'lettre-2026-12' => __NAMESPACE__ . '\\maj_lettre',
     'reseaux-liste-2026-12' => __NAMESPACE__ . '\\maj_reseaux_liste',
+    'outils-services-2026-12' => __NAMESPACE__ . '\\maj_outils_services',
+    'nom-public-2026-12' => __NAMESPACE__ . '\\maj_nom_public',
 ];
+
+/**
+ * 03/12/2026 : l'identifiant de connexion ne doit apparaître nulle part (articles, flux RSS, données Yoast, adresse
+ * de la page auteur). Les comptes de l'équipe dont le nom affiché est encore l'identifiant prennent le nom du site.
+ * L'identifiant de connexion et le mot de passe ne changent pas.
+ */
+function maj_nom_public(): void
+{
+    $nom = get_bloginfo('name') ?: 'Univers Sensoriel';
+    foreach (get_users(['role__in' => ['administrator', 'shop_manager', 'editor', 'author']]) as $compte) {
+        if ($compte->display_name !== $compte->user_login && $compte->user_nicename !== sanitize_title($compte->user_login)) {
+            continue;
+        }
+        $slug = sanitize_title($nom);
+        $pris = get_user_by('slug', $slug);
+        $surnom = (string) get_user_meta($compte->ID, 'nickname', true);
+        wp_update_user([
+            'ID' => $compte->ID,
+            'display_name' => $compte->display_name === $compte->user_login ? $nom : $compte->display_name,
+            'nickname' => $surnom === $compte->user_login || $surnom === '' ? $nom : $surnom,
+            'user_nicename' => $pris && $pris->ID !== $compte->ID ? $slug . '-' . $compte->ID : $slug,
+        ]);
+    }
+}
+
+/**
+ * 03/12/2026 : Google Analytics, la vérification Google / Bing et l'anti-robots se règlent dans Univers Sensoriel ›
+ * Outils et services (app/outils.php). Ce qui était déjà réglé ailleurs est repris dans l'écran : identifiant du
+ * .env (GOOGLE_ANALYTICS_ID) ou de Complianz, codes de vérification de Yoast, clés saisies dans Forminator. Puis
+ * tout est recopié dans les extensions ; le champ anti-robots n'entre dans les formulaires qu'avec des clés.
+ */
+function maj_outils_services(): bool
+{
+    $reprendre = function (string $cle, string $valeur): void {
+        if ($valeur !== '' && get_option('options_' . $cle, null) === null) {
+            update_field('field_us_' . $cle, $valeur, 'option');
+        }
+    };
+
+    $analytics = trim((string) (function_exists('Env\\env') ? \Env\env('GOOGLE_ANALYTICS_ID') : getenv('GOOGLE_ANALYTICS_ID')));
+    if ($analytics === '' && function_exists('cmplz_get_option')) {
+        $analytics = trim((string) cmplz_get_option('ua_code'));
+    }
+    $reprendre('google_analytics', strtoupper($analytics));
+
+    if (class_exists('WPSEO_Options')) {
+        $reprendre('search_console', code_verification((string) \WPSEO_Options::get('googleverify', '')));
+        $reprendre('bing_webmaster', code_verification((string) \WPSEO_Options::get('msverify', '')));
+    }
+
+    foreach (CAPTCHAS as $service => [$optionCle, $optionSecret]) {
+        $cle = trim((string) get_option($optionCle, ''));
+        $secret = trim((string) get_option($optionSecret, ''));
+        if ($cle !== '' && $secret !== '' && get_option('options_captcha_cle', null) === null) {
+            $reprendre('captcha_service', $service);
+            $reprendre('captcha_cle', $cle);
+            $reprendre('captcha_secret', $secret);
+            break;
+        }
+    }
+
+    synchroniser_outils(true);
+
+    return true;
+}
 
 /**
  * 03/12/2026 : les réseaux sociaux passent de trois champs (TikTok, Instagram, Facebook) à une liste où l'on choisit
