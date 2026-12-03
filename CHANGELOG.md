@@ -2,7 +2,7 @@
 
 Les versions suivent `MAJEUR.MINEUR.CORRECTIF`. Le site est en ligne depuis la 1.0.0 : `main` est ce qui tourne sur https://universsensoriel.com.
 
-## À venir
+## 1.6.0 – 3 décembre 2026
 
 Réseaux sociaux (3 décembre 2026). Fichiers à envoyer : `mise-en-ligne/mise-a-jour-2026-12-03-reseaux/`. Rien à faire dans l'administration : le lien TikTok est la valeur d'origine du réglage.
 
