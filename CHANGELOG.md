@@ -2,7 +2,7 @@
 
 Les versions suivent `MAJEUR.MINEUR.CORRECTIF`. Le site est en ligne depuis la 1.0.0 : `main` est ce qui tourne sur https://universsensoriel.com.
 
-## À venir
+## 1.7.0 – 3 décembre 2026
 
 Réseaux sociaux en liste. Fichiers à envoyer : `mise-en-ligne/mise-a-jour-2026-12-03-reseaux-liste/` ; les liens déjà saisis sont repris par la mise à jour `reseaux-liste-2026-12`.
 
