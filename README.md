@@ -83,8 +83,7 @@ Règles appliquées (audit de novembre 2026) : aucune marque tierce dans les fic
 
 Textes, coordonnées, boutiques, photos de l'accueil et page d'attente se modifient dans l'administration, menu **Univers Sensoriel** (extension Secure Custom Fields) : Coordonnées, Accueil, Textes du site, Page d'attente.
 
-- Une seule description : `App\REGLAGES` (`app/reglages.php`). Elle fabrique les écrans et donne à chaque réglage sa valeur d'origine. Ajouter un champ = ajouter une ligne, puis le lire dans le gabarit avec `App	exte('cle')`, `App
-eglage('cle')`, `App\lignes('cle')` (liste) ou `App\media()` (image).
+- Une seule description : `App\REGLAGES` (`app/reglages.php`). Elle fabrique les écrans et donne à chaque réglage sa valeur d'origine. Ajouter un champ = ajouter une ligne, puis le lire dans le gabarit avec `App\texte('cle')`, `App\reglage('cle')`, `App\lignes('cle')` (liste) ou `App\media()` (image).
 - Valeur lue : jamais enregistrée → valeur d'origine ; texte vidé → rien ; image vide → image du thème.
 - `composer reglages` (rejoué par `composer seed`) recopie les valeurs d'origine dans l'administration tant qu'elles n'y sont pas ; un réglage enregistré n'est jamais écrasé.
 - Repères dans un texte : `{seuil}` (livraison offerte), `{annee}`, `{numero}` (commande). Dans un titre, les `*mots*` entre étoiles sont en or.
@@ -94,6 +93,21 @@ eglage('cle')`, `App\lignes('cle')` (liste) ou `App\media()` (image).
 - Restent dans le code : libellés d'interface (boutons du panier, filtres, tri, pagination), menus et liens du pied de page, logos.
 - Le menu « SCF » n'apparaît qu'en développement.
 - Photos de l'arche (accueil et page d'attente) : liste `ouverture_images` (Univers Sensoriel › Accueil › Ouverture), lue par `App\diapos()`. Elles se relaient en fondu, 7 s chacune, quel que soit leur nombre (`partials/diapos.blade.php` calcule le rythme). Poussière d'or : `partials/poussiere.blade.php`. Animations communes : `resources/css/scene.css`.
+
+### Outils et services
+
+Univers Sensoriel › **Outils et services** : identifiants et clés des outils extérieurs. À l'enregistrement, `app/outils.php` recopie chaque valeur dans l'extension qui fait marcher l'outil. Une valeur changée directement dans l'extension serait remplacée au prochain enregistrement.
+
+| Champ | Recopié dans | Effet |
+|---|---|---|
+| Google Analytics (`G-…`) | Complianz (`ua_code`) | Mesure chargée seulement après accord du visiteur (mode de consentement de Google) ; citée dans la politique de cookies. |
+| Google Search Console, Bing Webmaster Tools | Yoast (`googleverify`, `msverify`) | Balise `<meta>` de vérification sur l'accueil. La balise collée entière est ramenée à son code. |
+| Anti-robots : service, clé du site, clé secrète | Forminator (clés du service choisi) | Champ de vérification ajouté aux formulaires Contact et Lettre. Sans les deux clés, le champ est retiré et aucun script n'est chargé. |
+
+- Service conseillé : Cloudflare Turnstile (gratuit, sans cookie). reCAPTCHA v3 dépose des cookies Google.
+- Clés d'essai de Cloudflare, en local seulement : clé du site `1x00000000000000000000AA`, clé secrète `1x0000000000000000000000000000000AA` (toujours accepté) ou `2x0000000000000000000000000000000AA` (toujours refusé).
+- Un outil de plus : une ligne dans la page `us-outils` de `App\REGLAGES`, puis son branchement dans `synchroniser_outils()`.
+- `composer seed` rejoue la recopie ; `scripts/cookies.php` et `scripts/formulaires.php` lisent les mêmes réglages.
 
 ### Pages et articles en blocs (Gutenberg)
 

@@ -2,6 +2,17 @@
 
 Les versions suivent `MAJEUR.MINEUR.CORRECTIF`. Le site est en ligne depuis la 1.0.0 : `main` est ce qui tourne sur https://universsensoriel.com.
 
+## 1.9.0 – 3 décembre 2026
+
+Outils et services réglables dans l'administration. Fichiers à envoyer : `mise-en-ligne/mise-a-jour-2026-12-03-outils-services/`. La mise à jour `outils-services-2026-12` reprend ce qui était déjà réglé ailleurs (`GOOGLE_ANALYTICS_ID` du `.env`, Complianz, Yoast, Forminator).
+
+- Nouvel écran Univers Sensoriel › Outils et services : Google Analytics, vérification Google Search Console et Bing, anti-robots (Cloudflare Turnstile, reCAPTCHA v3 ou hCaptcha) avec ses deux clés.
+- À l'enregistrement, les valeurs sont recopiées dans Complianz (Analytics après accord), Yoast (balises de vérification) et Forminator (clés, champ de vérification dans les formulaires Contact et Lettre) : `app/outils.php`.
+- Saisie contrôlée : identifiant `G-…`, balise de vérification ramenée à son code, les deux clés ou aucune.
+- Message d'échec de la vérification en français, à la place du message de Complianz qui parlait de reCAPTCHA et de cookies.
+- Lettre du pied de page : la vérification se place sous l'adresse et le bouton.
+- `GOOGLE_ANALYTICS_ID` ne sert plus dans le `.env`.
+
 ## 1.8.0 – 3 décembre 2026
 
 Performances mobiles (PageSpeed du 3 décembre 2026 : 75 sur mobile, titre de l'accueil affiché à 4,4 s). Fichiers envoyés : `mise-en-ligne/mise-a-jour-2026-12-03-performances/`, `-performances-2/`, `-performances-3/`. Résultat en ligne le soir même : **99 sur mobile** (affichage du titre 1,0 s, Speed Index 3,7 s), 99 sur ordinateur.

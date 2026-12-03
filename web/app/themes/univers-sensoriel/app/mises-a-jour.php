@@ -26,7 +26,49 @@ const MISES_A_JOUR = [
     'seo-nouveautes-2026-12' => __NAMESPACE__ . '\\maj_seo_nouveautes',
     'lettre-2026-12' => __NAMESPACE__ . '\\maj_lettre',
     'reseaux-liste-2026-12' => __NAMESPACE__ . '\\maj_reseaux_liste',
+    'outils-services-2026-12' => __NAMESPACE__ . '\\maj_outils_services',
 ];
+
+/**
+ * 03/12/2026 : Google Analytics, la vérification Google / Bing et l'anti-robots se règlent dans Univers Sensoriel ›
+ * Outils et services (app/outils.php). Ce qui était déjà réglé ailleurs est repris dans l'écran : identifiant du
+ * .env (GOOGLE_ANALYTICS_ID) ou de Complianz, codes de vérification de Yoast, clés saisies dans Forminator. Puis
+ * tout est recopié dans les extensions ; le champ anti-robots n'entre dans les formulaires qu'avec des clés.
+ */
+function maj_outils_services(): bool
+{
+    $reprendre = function (string $cle, string $valeur): void {
+        if ($valeur !== '' && get_option('options_' . $cle, null) === null) {
+            update_field('field_us_' . $cle, $valeur, 'option');
+        }
+    };
+
+    $analytics = trim((string) (function_exists('Env\\env') ? \Env\env('GOOGLE_ANALYTICS_ID') : getenv('GOOGLE_ANALYTICS_ID')));
+    if ($analytics === '' && function_exists('cmplz_get_option')) {
+        $analytics = trim((string) cmplz_get_option('ua_code'));
+    }
+    $reprendre('google_analytics', strtoupper($analytics));
+
+    if (class_exists('WPSEO_Options')) {
+        $reprendre('search_console', code_verification((string) \WPSEO_Options::get('googleverify', '')));
+        $reprendre('bing_webmaster', code_verification((string) \WPSEO_Options::get('msverify', '')));
+    }
+
+    foreach (CAPTCHAS as $service => [$optionCle, $optionSecret]) {
+        $cle = trim((string) get_option($optionCle, ''));
+        $secret = trim((string) get_option($optionSecret, ''));
+        if ($cle !== '' && $secret !== '' && get_option('options_captcha_cle', null) === null) {
+            $reprendre('captcha_service', $service);
+            $reprendre('captcha_cle', $cle);
+            $reprendre('captcha_secret', $secret);
+            break;
+        }
+    }
+
+    synchroniser_outils(true);
+
+    return true;
+}
 
 /**
  * 03/12/2026 : les réseaux sociaux passent de trois champs (TikTok, Instagram, Facebook) à une liste où l'on choisit

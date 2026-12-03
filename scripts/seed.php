@@ -399,6 +399,11 @@ require __DIR__ . '/cookies.php';
 WP_CLI::log('Réglages');
 require __DIR__ . '/reglages.php';
 
+// Outils et services (Analytics, vérification Google / Bing, anti-robots) recopiés dans Complianz, Yoast et Forminator.
+if (function_exists('App\\synchroniser_outils')) {
+    App\synchroniser_outils(true);
+}
+
 // Pages WooCommerce (boutique, panier, commande, compte) si elles manquent, puis slugs en français.
 WC_Install::create_pages();
 foreach (['shop' => ['boutique', 'Boutique'], 'cart' => ['panier', 'Panier'], 'checkout' => ['commande', 'Commande'], 'myaccount' => ['mon-compte', 'Mon compte']] as $cle => [$slug, $titre]) {
