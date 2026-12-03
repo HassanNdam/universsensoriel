@@ -10,6 +10,13 @@
                   @endforeach
                 </p>
               @endif
+              @if (! empty($reseaux))
+                <p class="pied-contacts">
+                  @foreach ($reseaux as [$libelle, $url])
+                    <a href="{{ $url }}">{{ $libelle }}</a>@if (! $loop->last)<span class="point"> &nbsp;·&nbsp; </span>@endif
+                  @endforeach
+                </p>
+              @endif
               <p class="pied-liens">
                 @foreach ($liens as [$libelle, $url])
                   <a href="{{ $url }}">{{ $libelle }}</a>@if (! $loop->last)<span class="point"> &nbsp;·&nbsp; </span>@endif

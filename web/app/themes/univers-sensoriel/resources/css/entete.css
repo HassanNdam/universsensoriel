@@ -605,3 +605,29 @@
   object-fit: contain;
   padding: 1.5rem;
 }
+
+/* Réseaux sociaux (partials/reseaux) : pictos ronds au filet or, pied de page et page Contact (fond sapin). */
+.reseaux {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.reseaux a {
+  align-items: center;
+  border: 1px solid rgb(227 181 111 / 55%);
+  border-radius: 50%;
+  color: var(--or-clair);
+  display: inline-flex;
+  height: 2.75rem;
+  justify-content: center;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+  width: 2.75rem;
+}
+
+.reseaux a:hover,
+.reseaux a:focus-visible {
+  background: var(--or-clair);
+  border-color: var(--or-clair);
+  color: var(--sapin-profond);
+}

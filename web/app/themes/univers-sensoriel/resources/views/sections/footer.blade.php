@@ -33,6 +33,7 @@
         <img src="{{ App\image('logo-univers-sensoriel-clair.webp') }}" alt="{{ App\texte('marque') }} : {{ mb_strtolower(App\texte('slogan')) }}" width="1452" height="716" loading="lazy">
       </a>
       <a class="lien-or" href="{{ App\lien_whatsapp() }}" rel="noopener" target="_blank">{!! App\icone('whatsapp', 20) !!} {{ App\texte('pied_whatsapp') }}</a>
+      @include('partials.reseaux')
     </div>
 
     <nav class="pied-colonne" aria-label="La boutique">

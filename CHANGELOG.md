@@ -2,6 +2,13 @@
 
 Les versions suivent `MAJEUR.MINEUR.CORRECTIF`. Le site est en ligne depuis la 1.0.0 : `main` est ce qui tourne sur https://universsensoriel.com.
 
+## 1.6.0 – 3 décembre 2026
+
+Réseaux sociaux (3 décembre 2026). Fichiers à envoyer : `mise-en-ligne/mise-a-jour-2026-12-03-reseaux/`. Rien à faire dans l'administration : le lien TikTok est la valeur d'origine du réglage.
+
+- Univers Sensoriel › Coordonnées › Réseaux sociaux : TikTok (https://www.tiktok.com/@universsensorielkelle), Instagram et Facebook (vides : pas de lien), titre « Nous suivre ».
+- Pictos ronds dans le pied de page (sous « Écrire sur WhatsApp ») et sur la page Contact ; liens en texte dans le pied des e-mails et de la lettre ; profils déclarés à Google (`sameAs` du schéma Organization).
+
 ## 1.5.0 – 1er décembre 2026
 
 Lettre d'information envoyée depuis le site. Fichiers à envoyer : `mise-en-ligne/mise-a-jour-2026-12-01-lettre/` (avec sa notice) ; table des contacts, reprise des inscriptions Forminator et nouveau texte de l'e-mail de bienvenue par la mise à jour `lettre-2026-12`. En ligne le 1er décembre 2026.

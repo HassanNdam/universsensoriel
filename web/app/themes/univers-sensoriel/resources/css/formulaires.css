@@ -254,13 +254,14 @@
   font-weight: 400;
 }
 
-.contact-direct a:not(.lien-or) {
+/* Liens en texte de la colonne (les pictos ronds des réseaux gardent leur forme, partials/reseaux). */
+.contact-direct a:not(.lien-or, .reseaux a) {
   color: var(--or-clair);
   transition: color var(--transition);
   width: fit-content;
 }
 
-.contact-direct a:not(.lien-or):hover {
+.contact-direct a:not(.lien-or, .reseaux a):hover {
   color: var(--ivoire);
 }
 
@@ -445,4 +446,12 @@
 .formulaire-lettre .formulaire-mention {
   color: rgb(247 240 228 / 65%);
   margin-top: 1rem;
+}
+
+.contact-reseaux {
+  border-top: 1px solid var(--filet-clair);
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.2rem;
+  padding-top: 2.2rem;
 }

@@ -122,6 +122,11 @@ add_filter('wpseo_schema_organization', function ($data) {
         '@type' => 'ContactPoint', 'contactType' => 'customer service', 'telephone' => $c['telephone'],
         'email' => $c['courriel'], 'availableLanguage' => ['French'],
     ];
+    // Comptes sur les réseaux (Coordonnées › Réseaux sociaux) : Google relie la marque à ses profils.
+    $profils = array_column(reseaux(), 1);
+    if ($profils) {
+        $data['sameAs'] = array_values(array_unique([...(array) ($data['sameAs'] ?? []), ...$profils]));
+    }
 
     return $data;
 });
