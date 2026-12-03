@@ -2,6 +2,19 @@
 
 Les versions suivent `MAJEUR.MINEUR.CORRECTIF`. Le site est en ligne depuis la 1.0.0 : `main` est ce qui tourne sur https://universsensoriel.com.
 
+## 1.8.0 – 3 décembre 2026
+
+Performances mobiles (PageSpeed du 3 décembre 2026 : 75 sur mobile, titre de l'accueil affiché à 4,4 s). Fichiers envoyés : `mise-en-ligne/mise-a-jour-2026-12-03-performances/`, `-performances-2/`, `-performances-3/`. Résultat en ligne le soir même : **99 sur mobile** (affichage du titre 1,0 s, Speed Index 3,7 s), 99 sur ordinateur.
+
+- Titre de l'accueil : même fondu d'entrée, mais depuis une opacité de 1 % : compté comme affiché dès la première image.
+- `robots.txt` en fichier fixe (`web/robots.txt`, même contenu) : PageSpeed ordinateur n'avait pas reçu la version fabriquée par WordPress à temps.
+
+- Plus aucun script dans le haut de page : jQuery, WooCommerce et TranslatePress en fin de page, jQuery Migrate retiré (`app/performances.php`).
+- Styles du bandeau des cookies, du sélecteur de langue et des formulaires chargés sans bloquer l'affichage ; seule la feuille du thème reste avant le dessin.
+- Logo de l'en-tête en 480 et 720 px (22 Ko au lieu de 59), logo du pied en 600 px (`scripts/theme/logos.py`).
+- Visuel d'ouverture : flacons servis à leur taille d'affichage (600 px au lieu de 1200 sur mobile), photos suivantes de l'arche chargées après l'affichage de la page.
+- Serveur (deuxième envoi, `mise-en-ligne/mise-a-jour-2026-12-03-performances-2/`) : les blocs Gutenberg de WooCommerce ne sont plus enregistrés qu'au panier, à la commande et au compte ; informations des cartes, photos et réglages lus par lot (accueil : 378 requêtes à la base au lieu de 918, rayon : 223 au lieu de 556). Mesuré en ligne avant : 1,2 à 2,2 s avant le premier octet.
+
 ## 1.7.0 – 3 décembre 2026
 
 Réseaux sociaux en liste. Fichiers à envoyer : `mise-en-ligne/mise-a-jour-2026-12-03-reseaux-liste/` ; les liens déjà saisis sont repris par la mise à jour `reseaux-liste-2026-12`.

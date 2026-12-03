@@ -19,7 +19,7 @@
     </button>
 
     <a class="entete-logo" href="{{ home_url('/') }}" aria-label="Univers Sensoriel, accueil">
-      <img src="{{ App\image('logo-univers-sensoriel-compact-clair.webp') }}" alt="Univers Sensoriel by K.Elle" width="1452" height="656">
+      <img src="{{ App\image('logo-univers-sensoriel-compact-clair-480.webp') }}" srcset="{{ App\image('logo-univers-sensoriel-compact-clair-480.webp') }} 480w, {{ App\image('logo-univers-sensoriel-compact-clair-720.webp') }} 720w" sizes="(min-width: 1280px) 177px, 223px" alt="Univers Sensoriel by K.Elle" width="480" height="217" fetchpriority="high">
     </a>
 
     <nav class="entete-nav" aria-label="Menu principal">
@@ -134,7 +134,7 @@
   <div class="tiroir-voile" data-fermer="menu-mobile"></div>
   <div class="tiroir-panneau tiroir-sombre" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="tiroir-tete">
-      <img src="{{ App\image('logo-univers-sensoriel-compact-clair.webp') }}" alt="Univers Sensoriel" width="1452" height="656" loading="lazy">
+      <img src="{{ App\image('logo-univers-sensoriel-compact-clair-480.webp') }}" alt="Univers Sensoriel" width="480" height="217" loading="lazy">
       <button class="entete-bouton" type="button" data-fermer="menu-mobile">{!! App\icone('fermer', 26) !!}<span class="sr-only">Fermer le menu</span></button>
     </div>
     <nav aria-label="Menu mobile">
