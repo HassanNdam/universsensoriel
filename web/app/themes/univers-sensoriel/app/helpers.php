@@ -259,12 +259,21 @@ function menu_principal(): array
 /** Données d'affichage d'une fiche : sous-titre, numéro, notes, familles, pour qui. */
 function fiche(\WC_Product $produit): array
 {
+    // Une carte appelle fiche() plusieurs fois (carte, image) : calculée une fois par produit et par page.
+    static $memoire = [];
     $id = $produit->get_id();
-    $termes = fn (string $taxonomie) => taxonomy_exists($taxonomie) ? (wp_get_post_terms($id, $taxonomie) ?: []) : [];
+    if (isset($memoire[$id])) {
+        return $memoire[$id];
+    }
+    // get_the_terms() lit le cache des termes (rempli en une fois pour toute une liste de produits),
+    // là où wp_get_post_terms() interroge la base à chaque appel. Même ordre : par nom.
+    $termes = fn (string $taxonomie) => taxonomy_exists($taxonomie) && is_array($t = get_the_terms($id, $taxonomie)) ? $t : [];
     $familles = $termes('pa_famille-olfactive');
     $genre = $termes('pa_genre');
     $gamme = $termes('pa_gamme');
-    $rayons = wp_get_post_terms($id, 'product_cat', ['orderby' => 'parent', 'order' => 'DESC']);
+    // Rayons : les sous-rayons d'abord (parent le plus grand), comme orderby parent DESC.
+    $rayons = $termes('product_cat');
+    usort($rayons, fn ($a, $b) => $b->parent <=> $a->parent);
     $rayon = is_array($rayons) && $rayons ? $rayons[0] : null;
     foreach (is_array($rayons) ? $rayons : [] as $r) {
         if ($r->parent && ! str_starts_with($r->slug, 'collection-')) {
@@ -274,7 +283,7 @@ function fiche(\WC_Product $produit): array
     }
     $notes = get_post_meta($id, '_us_notes', true);
 
-    return [
+    return $memoire[$id] = [
         'sous_titre' => (string) get_post_meta($id, '_us_sous_titre', true),
         'reference' => (string) get_post_meta($id, '_us_reference', true),
         'notes' => is_array($notes) ? $notes : [],
@@ -316,6 +325,8 @@ function prix_depart(\WC_Product $produit): array
         return [$produit->get_price(), true];
     }
     $prix = $produit->get_variation_prices(true)['price'] ?? [];
+    // Formats de toutes les déclinaisons lus en une requête, pas une par déclinaison.
+    update_meta_cache('post', array_keys($prix));
     $flacons = array_filter($prix, fn ($montant, $id) => ! preg_match('/^[1-5] ?ml$/i', (string) get_post_meta($id, '_us_format', true)), ARRAY_FILTER_USE_BOTH);
 
     return [$flacons ? min($flacons) : $produit->get_variation_price('min', true), $prix && min($prix) === max($prix)];
@@ -333,13 +344,41 @@ function prix_carte(\WC_Product $produit): string
     return $produit->get_price_html();
 }
 
+/**
+ * Photos d'une liste de produits (principale et photo au survol) lues en deux requêtes, avant d'afficher les cartes :
+ * sinon chaque carte lit sa photo puis ses métadonnées une à une.
+ */
+function amorcer_images(array $produits): array
+{
+    $ids = [];
+    foreach ($produits as $produit) {
+        if ($produit instanceof \WC_Product) {
+            $ids[] = (int) $produit->get_image_id();
+            $ids[] = (int) get_post_meta($produit->get_parent_id() ?: $produit->get_id(), 'survol_essai', true);
+        }
+    }
+    if ($ids = array_values(array_unique(array_filter($ids)))) {
+        _prime_post_caches($ids, false, true);
+    }
+
+    return $produits;
+}
+
+// Pages de liste (boutique, rayons, recherche) : les photos des produits de la page, d'un coup.
+add_action('loop_start', function ($requete) {
+    if ($requete->is_main_query() && ! is_admin() && $requete->posts && function_exists('wc_get_product')
+        && in_array(get_post_type($requete->posts[0]), ['product'], true)) {
+        amorcer_images(array_filter(array_map('wc_get_product', $requete->posts)));
+    }
+});
+
 /** Produits publiés d'un rayon (slug), les produits vedettes d'abord. */
 function produits_rayon(string|array $slugs, int $nombre = 8, array $exclure = []): array
 {
-    return wc_get_products([
+    return amorcer_images(wc_get_products([
         'status' => 'publish', 'limit' => $nombre, 'category' => (array) $slugs, 'exclude' => $exclure,
         'orderby' => 'menu_order', 'order' => 'ASC', 'stock_status' => 'instock',
-    ]);
+    ]));
 }
 
 function produits_vedettes(string|array $slugs, int $nombre = 8): array
@@ -351,7 +390,7 @@ function produits_vedettes(string|array $slugs, int $nombre = 8): array
         $vedettes = array_merge($vedettes, produits_rayon($slugs, $nombre - count($vedettes), array_map(fn ($p) => $p->get_id(), $vedettes)));
     }
 
-    return $vedettes;
+    return amorcer_images($vedettes);
 }
 
 /** Fil d'Ariane : [[titre, url], …], la page courante en dernier (sans lien). */

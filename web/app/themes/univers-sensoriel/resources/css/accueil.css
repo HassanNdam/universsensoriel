@@ -245,6 +245,12 @@
     animation: scene-monter 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
+  /* Titre : même entrée, mais visible dès la première image (opacité 1 %) : le navigateur le compte comme affiché
+     tout de suite (PageSpeed, « Largest Contentful Paint »), au lieu d'attendre la fin du fondu. */
+  .ouverture-texte > h1 {
+    animation-name: scene-monter-titre;
+  }
+
   .ouverture-texte > :nth-child(2) {
     animation-delay: 0.15s;
   }
@@ -614,4 +620,11 @@
 
 .avis-accueil + .rendez-vous .rendez-vous-grille {
   padding-top: clamp(1rem, 2vw, 1.5rem);
+}
+
+@keyframes scene-monter-titre {
+  from {
+    opacity: 0.01;
+    transform: translateY(18px);
+  }
 }
