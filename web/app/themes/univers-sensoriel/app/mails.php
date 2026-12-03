@@ -255,6 +255,8 @@ function mail_habillage(): array
             $c['courriel'] ? [$c['courriel'], 'mailto:' . $c['courriel']] : null,
             $c['telephone'] ? [$c['telephone'], lien_telephone($c['telephone'])] : null,
         ]),
+        // Réseaux : en texte (les pictos SVG ne s'affichent pas dans tous les logiciels de messagerie).
+        'reseaux' => array_map(fn ($r) => [$r[0], $r[1]], reseaux()),
         'liens' => [
             ['Livraison et retours', home_url('/livraison-et-retours/')],
             ['Questions fréquentes', home_url('/questions-frequentes/')],

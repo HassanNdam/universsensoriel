@@ -76,6 +76,12 @@ const REGLAGES = [
                 'wa_conseil' => ['texte', 'Message WhatsApp : demande de conseil', 'Bonjour, j\'aimerais un conseil pour choisir un parfum.'],
                 'wa_commande' => ['texte', 'Message WhatsApp : question sur une commande', 'Bonjour, j\'ai une question sur ma commande n° {numero}.', '{numero} = numéro de la commande.'],
             ],
+            'Réseaux sociaux' => [
+                'reseaux_titre' => ['texte', 'Titre', 'Nous suivre', 'Au-dessus des pictos, sur la page Contact.'],
+                'reseau_tiktok' => ['texte', 'TikTok', 'https://www.tiktok.com/@universsensorielkelle', 'Adresse complète du compte. Vide : pas de lien. Les liens s\'affichent dans le pied de page, la page Contact et les e-mails.'],
+                'reseau_instagram' => ['texte', 'Instagram', '', 'Exemple : https://www.instagram.com/nom-du-compte/'],
+                'reseau_facebook' => ['texte', 'Facebook', '', 'Exemple : https://www.facebook.com/nom-de-la-page'],
+            ],
             'Boutiques' => [
                 'boutiques' => ['liste', 'Boutiques et points de retrait', [
                     [

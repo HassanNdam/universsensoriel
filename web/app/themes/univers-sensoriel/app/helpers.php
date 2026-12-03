@@ -54,6 +54,7 @@ function icone(string $nom, int $taille = 24, string $classe = ''): string
         'etoile' => '<path d="M12 2.500c.6 5.400 3.100 8.400 9.500 9.500-6.400 1.100-8.900 4.100-9.500 9.500-.6-5.400-3.100-8.400-9.500-9.500 6.400-1.100 8.900-4.100 9.500-9.500Z"/>',
         'instagram' => '<rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.600"/><circle cx="16.700" cy="7.300" r=".6"/>',
         'facebook' => '<path d="M14 21v-7.500h2.600l.4-3H14V8.700c0-.9.300-1.500 1.600-1.500H17V4.500c-.300 0-1.200-.1-2.200-.1-2.200 0-3.700 1.300-3.700 3.800v2.300H8.500v3h2.600V21"/>',
+        'tiktok' => '<path d="M13.800 3.500v11.700a3.900 3.900 0 1 1-3.900-3.900"/><path d="M13.800 3.500c.4 2.800 2.200 4.600 5 4.900"/>',
         'coche' => '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
         'globe' => '<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.400 2.500 3.600 5.300 3.600 8.500s-1.200 6-3.600 8.500c-2.400-2.500-3.600-5.300-3.600-8.500S9.600 6 12 3.500Z"/>',
     ];
@@ -100,6 +101,23 @@ function coordonnees(): array
         'boutiques' => array_map(fn ($b) => $b + ['ville' => '', 'pays' => '', 'enseigne' => '', 'adresse' => '', 'telephone' => '', 'telephone_2' => '', 'mention' => '']
             + ['horaires' => []], array_map(fn ($b) => ['horaires' => array_values(array_filter((array) ($b['horaires'] ?? []), 'is_array'))] + $b, lignes('boutiques', ['ville', 'enseigne']))),
     ];
+}
+
+/**
+ * Comptes sur les réseaux (Univers Sensoriel › Coordonnées › Réseaux sociaux) : [[nom, adresse, picto], …],
+ * seulement ceux qui sont remplis, dans l'ordre TikTok, Instagram, Facebook.
+ */
+function reseaux(): array
+{
+    $reseaux = [];
+    foreach (['tiktok' => 'TikTok', 'instagram' => 'Instagram', 'facebook' => 'Facebook'] as $cle => $nom) {
+        $url = esc_url_raw(texte('reseau_' . $cle));
+        if ($url && str_starts_with($url, 'http')) {
+            $reseaux[] = [$nom, $url, $cle];
+        }
+    }
+
+    return $reseaux;
 }
 
 /**

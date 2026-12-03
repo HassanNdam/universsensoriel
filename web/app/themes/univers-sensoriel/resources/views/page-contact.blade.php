@@ -45,6 +45,13 @@
           </li>
         </ul>
 
+        @if (App\reseaux())
+          <div class="contact-reseaux">
+            <p class="surtitre surtitre-clair">{{ App\texte('reseaux_titre') }}</p>
+            @include('partials.reseaux')
+          </div>
+        @endif
+
         <div class="contact-boutiques">
           <p class="surtitre surtitre-clair">{{ App\texte('contact_boutiques') }}</p>
           <ul>
