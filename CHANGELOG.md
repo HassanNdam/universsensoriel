@@ -10,7 +10,7 @@ Performances mobiles (PageSpeed du 3 décembre 2026 : 75 sur mobile, titre de l'
 - Styles du bandeau des cookies, du sélecteur de langue et des formulaires chargés sans bloquer l'affichage ; seule la feuille du thème reste avant le dessin.
 - Logo de l'en-tête en 480 et 720 px (22 Ko au lieu de 59), logo du pied en 600 px (`scripts/theme/logos.py`).
 - Visuel d'ouverture : flacons servis à leur taille d'affichage (600 px au lieu de 1200 sur mobile), photos suivantes de l'arche chargées après l'affichage de la page.
-- Serveur (deuxième envoi, `mise-en-ligne/mise-a-jour-2026-12-03-performances-2/`) : les blocs Gutenberg de WooCommerce ne sont plus enregistrés qu'au panier, à la commande et au compte ; informations des cartes, photos et réglages lus par lot (accueil : 918 requêtes à la base au lieu de 378, rayon : 223 au lieu de 556). Mesuré en ligne avant : 1,2 à 2,2 s avant le premier octet.
+- Serveur (deuxième envoi, `mise-en-ligne/mise-a-jour-2026-12-03-performances-2/`) : les blocs Gutenberg de WooCommerce ne sont plus enregistrés qu'au panier, à la commande et au compte ; informations des cartes, photos et réglages lus par lot (accueil : 378 requêtes à la base au lieu de 918, rayon : 223 au lieu de 556). Mesuré en ligne avant : 1,2 à 2,2 s avant le premier octet.
 
 ## 1.7.0 – 3 décembre 2026
 
